@@ -216,8 +216,8 @@
     <!-- Breathing -->
     <string name="breathe_title">Breathing</string>
     <string name="breathe_intro">Follow the circle. Slow breathing can help your body settle before sleep or a stressful moment.</string>
-    <string name="pattern_coherent">Coherent · 5–5</string>
-    <string name="pattern_box">Box · 4-4-4-4</string>
+    <string name="pattern_coherent">5–5</string>
+    <string name="pattern_box">4-4-4-4</string>
     <string name="pattern_478">4 · 7 · 8</string>
     <string name="breath_in">Breathe in</string>
     <string name="breath_hold">Hold</string>

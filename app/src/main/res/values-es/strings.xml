@@ -216,8 +216,8 @@
     <!-- Breathing -->
     <string name="breathe_title">Respiración</string>
     <string name="breathe_intro">Sigue el círculo. Respirar despacio puede ayudar a tu cuerpo a calmarse antes de dormir o en un momento de tensión.</string>
-    <string name="pattern_coherent">Coherente · 5–5</string>
-    <string name="pattern_box">Caja · 4-4-4-4</string>
+    <string name="pattern_coherent">5–5</string>
+    <string name="pattern_box">4-4-4-4</string>
     <string name="pattern_478">4 · 7 · 8</string>
     <string name="breath_in">Inspira</string>
     <string name="breath_hold">Mantén</string>

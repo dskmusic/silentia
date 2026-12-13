@@ -47,6 +47,7 @@ import com.dskmusic.silentia.audio.ExportCancelled
 import com.dskmusic.silentia.audio.Exporter
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -92,15 +93,20 @@ fun ExportScreen(nav: Nav) {
         val ceiling = p.safeCeiling
         val fadeInSec = if (fadeIn) 2f else 0f
         val fadeOutSec = if (fadeOut) p.fadeOutSec.toFloat() else 0f
-        scope.launch(Dispatchers.Default) {
+        // El render va en segundo plano, pero los Toast y el estado de la UI deben volver al hilo principal:
+        // mostrar un Toast desde Dispatchers.Default tumba la app al terminar ("Can't toast...Looper").
+        scope.launch {
             try {
-                val res = Exporter.render(
-                    ctx, layers, eq, master, ceiling, minutes, format, bitrates[bitrateIdx],
-                    fadeInSec, fadeOutSec, loop, name,
-                    progress = { pf -> progress = pf },
-                    cancelled = { cancelFlag.get() },
-                )
-                runCatching { Exporter.saveToMusic(ctx, res.file) }
+                val res = withContext(Dispatchers.Default) {
+                    val r = Exporter.render(
+                        ctx, layers, eq, master, ceiling, minutes, format, bitrates[bitrateIdx],
+                        fadeInSec, fadeOutSec, loop, name,
+                        progress = { pf -> progress = pf },
+                        cancelled = { cancelFlag.get() },
+                    )
+                    runCatching { Exporter.saveToMusic(ctx, r.file) }
+                    r
+                }
                 resultFile = res.file
                 progress = -1f
                 AudioController.notice.value = ctx.getString(R.string.render_done)
