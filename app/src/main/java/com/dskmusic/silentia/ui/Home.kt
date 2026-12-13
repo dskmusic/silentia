@@ -29,8 +29,10 @@ import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Psychology
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Shield
+import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.filled.ViewList
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -40,7 +42,15 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -50,6 +60,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import com.dskmusic.silentia.Nav
 import com.dskmusic.silentia.R
 import com.dskmusic.silentia.Screen
@@ -85,6 +97,21 @@ fun HomeScreen(nav: Nav, onSleepMode: () -> Unit) {
     val p = SilentiaApp.prefs
     val state = AudioController.state.value
     val remaining = AudioController.remainingSec.intValue
+    var timerDlg by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+
+    // El temporizador se lee al arrancar la reproducción: si suena algo, se reinicia para aplicarlo ya.
+    fun applyTimer(min: Int, fadeSec: Int) {
+        p.timerMin = min; p.fadeOutSec = fadeSec
+        timerDlg = false
+        AudioController.notice.value = ctx.getString(R.string.timer_applied)
+        when (state) {
+            PlayState.PLAYING -> scope.launch { AudioController.stop(ctx); delay(350); AudioController.play(ctx) }
+            PlayState.PAUSED -> AudioController.stop(ctx)
+            PlayState.STOPPED -> Unit
+        }
+    }
+
     Box(Modifier.fillMaxSize().systemBarsPadding()) {
         Column(
             Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 16.dp),
@@ -99,23 +126,30 @@ fun HomeScreen(nav: Nav, onSleepMode: () -> Unit) {
 
             // Estado de la reproducción (también controlable desde aquí).
             Card(shape = RoundedCornerShape(20.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
-                Column(Modifier.fillMaxWidth().padding(14.dp)) {
-                    if (state == PlayState.STOPPED) {
-                        Text(stringResource(R.string.nothing_playing), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    } else {
-                        Text(stringResource(R.string.now_playing), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
-                        val label = AudioController.lastPresetLabel
-                        if (!label.isNullOrBlank()) Text(label, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 2.dp))
-                        if (remaining >= 0) Text(fmtRemaining(remaining), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Box {
+                    Column(Modifier.fillMaxWidth().padding(14.dp)) {
+                        Column(Modifier.padding(end = 48.dp)) {
+                            if (state == PlayState.STOPPED) {
+                                Text(stringResource(R.string.nothing_playing), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            } else {
+                                Text(stringResource(R.string.now_playing), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                                val label = AudioController.lastPresetLabel
+                                if (!label.isNullOrBlank()) Text(label, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 2.dp), maxLines = 2)
+                                if (remaining >= 0) Text(fmtRemaining(remaining), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                        }
+                        Row(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            Button({ AudioController.toggle(ctx) }, Modifier.weight(1f)) {
+                                if (state == PlayState.PLAYING) { Icon(Icons.Default.Pause, null); Text(stringResource(R.string.pause), Modifier.padding(start = 8.dp)) }
+                                else { Icon(Icons.Default.PlayArrow, null); Text(stringResource(R.string.play), Modifier.padding(start = 8.dp)) }
+                            }
+                            OutlinedButton({ AudioController.stop(ctx) }, enabled = state != PlayState.STOPPED) {
+                                Icon(Icons.Default.Stop, null); Text(stringResource(R.string.stop), Modifier.padding(start = 8.dp))
+                            }
+                        }
                     }
-                    Row(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        Button({ AudioController.toggle(ctx) }, Modifier.weight(1f)) {
-                            if (state == PlayState.PLAYING) { Icon(Icons.Default.Pause, null); Text(stringResource(R.string.pause), Modifier.padding(start = 8.dp)) }
-                            else { Icon(Icons.Default.PlayArrow, null); Text(stringResource(R.string.play), Modifier.padding(start = 8.dp)) }
-                        }
-                        OutlinedButton({ AudioController.stop(ctx) }, enabled = state != PlayState.STOPPED) {
-                            Icon(Icons.Default.Stop, null); Text(stringResource(R.string.stop), Modifier.padding(start = 8.dp))
-                        }
+                    IconButton({ timerDlg = true }, Modifier.align(Alignment.TopEnd).padding(2.dp)) {
+                        Icon(Icons.Default.Timer, stringResource(R.string.timer_title), tint = MaterialTheme.colorScheme.primary)
                     }
                 }
             }
@@ -174,6 +208,29 @@ fun HomeScreen(nav: Nav, onSleepMode: () -> Unit) {
             IconButton({ nav.push(Screen.Help) }, Modifier.padding(2.dp).clip(CircleShape).background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.92f))) { Icon(Icons.AutoMirrored.Filled.HelpOutline, stringResource(R.string.help)) }
             IconButton({ nav.push(Screen.Settings) }, Modifier.padding(2.dp).clip(CircleShape).background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.92f))) { Icon(Icons.Default.Settings, stringResource(R.string.settings)) }
         }
+    }
+
+    if (timerDlg) {
+        var selectedMin by remember(p.timerMin) { mutableIntStateOf(p.timerMin) }
+        var fadeVal by remember(p.fadeOutSec) { mutableFloatStateOf(p.fadeOutSec.toFloat()) }
+        AlertDialog(
+            onDismissRequest = { timerDlg = false },
+            title = { Text(stringResource(R.string.timer_title)) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Chip(selectedMin == 0, { selectedMin = 0 }) { Text(stringResource(R.string.timer_none), maxLines = 1) }
+                        listOf(5, 10, 15, 30, 45, 60).forEach { m ->
+                            Chip(selectedMin == m, { selectedMin = m }) { Text(stringResource(R.string.minutes_short, m), maxLines = 1) }
+                        }
+                        Chip(selectedMin == -2, { selectedMin = -2 }) { Text(stringResource(R.string.timer_sleep_until), maxLines = 1) }
+                    }
+                    LabeledSlider(stringResource(R.string.timer_fadeout), fadeVal, 0f..120f, "${fadeVal.toInt()} s") { fadeVal = it }
+                }
+            },
+            confirmButton = { Button({ applyTimer(selectedMin, fadeVal.toInt()) }) { Text(stringResource(R.string.ok)) } },
+            dismissButton = { TextButton({ timerDlg = false }) { Text(stringResource(R.string.cancel)) } },
+        )
     }
 }
 
