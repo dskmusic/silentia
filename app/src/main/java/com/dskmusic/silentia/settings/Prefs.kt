@@ -37,6 +37,14 @@ class Prefs(ctx: Context) {
     private val _playedMin = mutableStateOf(sp.getFloat("playedMin", 0f))
     private val _recents = mutableStateOf(sp.getString("recents", "")!!.split(',').mapNotNull { it.toLongOrNull()?.toInt() })
     private val _favorites = mutableStateOf(sp.getString("favorites", "")!!.split(',').filter { it.isNotBlank() }.toSet())
+    // Colapso de capas del mezclador: estado general (todas) + ajuste por capa (id -> colapsada).
+    private val _layersCollapsedAll = mutableStateOf(sp.getBoolean("layersCollapsedAll", false))
+    private val _layerCollapsedMap = mutableStateOf<Map<String, Boolean>>(
+        sp.getString("layerCollapsed", "")!!.split(',').mapNotNull { part ->
+            val kv = part.split('=')
+            if (kv.size == 2 && kv[0].isNotBlank() && (kv[1] == "0" || kv[1] == "1")) kv[0] to (kv[1] == "1") else null
+        }.toMap()
+    )
 
     var lang: Int get() = _lang.intValue; set(v) { _lang.intValue = v; sp.edit().putInt("lang", v).apply() }
     var theme: Int get() = _theme.intValue; set(v) { _theme.intValue = v; sp.edit().putInt("theme", v).apply() }
@@ -91,5 +99,37 @@ class Prefs(ctx: Context) {
         val s = if (fav) _favorites.value + id else _favorites.value - id
         _favorites.value = s
         sp.edit().putString("favorites", s.joinToString(",")).apply()
+    }
+
+    /** Estado general de las capas (colapsadas todas) definido por el usuario. */
+    var layersCollapsedAll: Boolean
+        get() = _layersCollapsedAll.value
+        set(v) { _layersCollapsedAll.value = v; sp.edit().putBoolean("layersCollapsedAll", v).apply() }
+
+    /** Colapso efectivo de una capa: manda su ajuste propio si lo hay; si no, el general. */
+    fun isLayerCollapsed(id: String): Boolean = _layerCollapsedMap.value[id] ?: _layersCollapsedAll.value
+
+    fun setLayerCollapsed(id: String, collapsed: Boolean) {
+        _layerCollapsedMap.value = _layerCollapsedMap.value + (id to collapsed)
+        persistLayerCollapsed()
+    }
+
+    fun clearLayerCollapsed(id: String) {
+        if (id in _layerCollapsedMap.value) {
+            _layerCollapsedMap.value = _layerCollapsedMap.value - id
+            persistLayerCollapsed()
+        }
+    }
+
+    /** Contraer/expandir todas: fija el estado general y borra los ajustes por capa. */
+    fun setAllLayersCollapsed(collapsed: Boolean) {
+        layersCollapsedAll = collapsed
+        _layerCollapsedMap.value = emptyMap()
+        sp.edit().putString("layerCollapsed", "").apply()
+    }
+
+    private fun persistLayerCollapsed() {
+        val s = _layerCollapsedMap.value.entries.joinToString(",") { "${it.key}=${if (it.value) "1" else "0"}" }
+        sp.edit().putString("layerCollapsed", s).apply()
     }
 }

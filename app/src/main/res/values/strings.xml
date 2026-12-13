@@ -120,6 +120,10 @@
     <string name="preset_one_layer">1 sound</string>
     <string name="preset_many_layers" formatted="false">%d sounds</string>
     <string name="layers">Sound layers</string>
+    <string name="collapse_all">Collapse all</string>
+    <string name="expand_all">Expand all</string>
+    <string name="collapse_layer">Collapse layer</string>
+    <string name="expand_layer">Expand layer</string>
     <string name="add_layer">Add layer</string>
     <string name="no_layers">No layers yet. Add one to start building your mix.</string>
     <string name="max_layers">You can have up to 8 layers at once.</string>

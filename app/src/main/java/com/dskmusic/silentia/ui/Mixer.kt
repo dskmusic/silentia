@@ -22,6 +22,8 @@ import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Bedtime
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.ExpandLess
+import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.material.icons.filled.Landscape
 import androidx.compose.material.icons.filled.LibraryMusic
@@ -32,6 +34,8 @@ import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.filled.SwapHoriz
+import androidx.compose.material.icons.filled.UnfoldLess
+import androidx.compose.material.icons.filled.UnfoldMore
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.material3.AlertDialog
@@ -241,10 +245,17 @@ fun MixerScreen(nav: Nav, onSleepMode: () -> Unit) {
                     }
                 }
             }
+            val anyExpanded = layers.any { !p.isLayerCollapsed(it.id) }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Box(Modifier.weight(1f)) { Section(R.string.layers) }
                 Surface(shape = androidx.compose.foundation.shape.RoundedCornerShape(50), color = MaterialTheme.colorScheme.primaryContainer) {
                     Text("${layers.size}/8", Modifier.padding(horizontal = 12.dp, vertical = 6.dp), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onPrimaryContainer)
+                }
+                IconButton({ p.setAllLayersCollapsed(anyExpanded) }) {
+                    Icon(
+                        if (anyExpanded) Icons.Default.UnfoldLess else Icons.Default.UnfoldMore,
+                        stringResource(if (anyExpanded) R.string.collapse_all else R.string.expand_all),
+                    )
                 }
                 OutlinedButton({ addDlg = true }, enabled = layers.size < 8) {
                     Icon(Icons.Default.Add, null); Text(stringResource(R.string.add_layer), Modifier.padding(start = 6.dp), maxLines = 1)
@@ -254,14 +265,40 @@ fun MixerScreen(nav: Nav, onSleepMode: () -> Unit) {
                 Text(stringResource(R.string.no_layers), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             layers.forEachIndexed { idx, layer ->
+                val collapsed = p.isLayerCollapsed(layer.id)
+                val summaryBase = when (layer.kind) {
+                    LayerKind.NOISE -> stringResource(noiseColorRes[layer.color.coerceIn(0, noiseColorRes.lastIndex)])
+                    LayerKind.AMNOISE -> stringResource(listOf(R.string.noise_pink, R.string.noise_white, R.string.noise_brown)[layer.color.coerceIn(0, 2)])
+                    LayerKind.NOTCH, LayerKind.TONE, LayerKind.RESET -> "${fmtFreq(layer.freq)} Hz"
+                    LayerKind.BINAURAL -> {
+                        val bi = beatValues.indices.minByOrNull { kotlin.math.abs(layer.freq2 - beatValues[it]) } ?: 0
+                        "${fmtFreq(layer.freq)} Hz · ${stringResource(beatRes[bi])}"
+                    }
+                    LayerKind.ISOCHRONIC -> "${fmtFreq(layer.freq)} Hz · ${layer.freq2.toInt()} Hz"
+                    LayerKind.NATURE -> stringResource(natureRes[layer.nature.coerceIn(0, natureRes.lastIndex)])
+                    LayerKind.DRONE, LayerKind.ZEN -> "${fmtFreq(layer.freq)} Hz"
+                }
+                val summaryText = if (collapsed) "$summaryBase · ${(layer.volume * 100).toInt()}%" else ""
                 Card(shape = androidx.compose.foundation.shape.RoundedCornerShape(18.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
                     Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
+                        Row(
+                            Modifier.fillMaxWidth().clickable { p.setLayerCollapsed(layer.id, !collapsed) },
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
                             Icon(kindIcon(layer.kind), null, Modifier.size(24.dp), tint = MaterialTheme.colorScheme.primary)
                             Text(stringResource(kindNameRes(layer.kind)), Modifier.weight(1f).padding(start = 8.dp), style = MaterialTheme.typography.titleSmall)
+                            IconButton({ p.setLayerCollapsed(layer.id, !collapsed) }) {
+                                Icon(
+                                    if (collapsed) Icons.Default.ExpandMore else Icons.Default.ExpandLess,
+                                    stringResource(if (collapsed) R.string.expand_layer else R.string.collapse_layer),
+                                )
+                            }
                             Switch(layer.enabled, { v -> layers[idx] = layer.copy(enabled = v) })
                             IconButton({ removeLayer = layer }) { Icon(Icons.Default.Remove, stringResource(R.string.delete)) }
                         }
+                        if (collapsed) {
+                            Text(summaryText, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 2.dp))
+                        } else {
                         when (layer.kind) {
                             LayerKind.NOISE -> FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                 noiseColorRes.forEachIndexed { ci, res ->
@@ -309,6 +346,7 @@ fun MixerScreen(nav: Nav, onSleepMode: () -> Unit) {
                         LabeledSlider(stringResource(R.string.layer_pan), layer.pan, -1f..1f, panText) { v -> layers[idx] = layer.copy(pan = v) }
                         LogFreqSlider(stringResource(R.string.layer_lowpass), layer.lowHz, 80f, 18000f, if (layer.lowHz >= 17900f) stringResource(R.string.filter_off) else "${fmtFreq(layer.lowHz)} Hz") { v -> layers[idx] = layer.copy(lowHz = v) }
                         LogFreqSlider(stringResource(R.string.layer_highpass), layer.highHz, 20f, 8000f, if (layer.highHz <= 21f) stringResource(R.string.filter_off) else "${fmtFreq(layer.highHz)} Hz") { v -> layers[idx] = layer.copy(highHz = v) }
+                        }
                     }
                 }
             }
@@ -384,6 +422,7 @@ fun MixerScreen(nav: Nav, onSleepMode: () -> Unit) {
             confirmButton = {
                 Button({
                     layers.removeAll { it.id == target.id }
+                    p.clearLayerCollapsed(target.id)
                     removeLayer = null
                 }) { Text(stringResource(R.string.delete)) }
             },

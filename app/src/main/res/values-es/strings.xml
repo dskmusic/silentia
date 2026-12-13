@@ -120,6 +120,10 @@
     <string name="preset_one_layer">1 sonido</string>
     <string name="preset_many_layers" formatted="false">%d sonidos</string>
     <string name="layers">Capas de sonido</string>
+    <string name="collapse_all">Contraer todo</string>
+    <string name="expand_all">Expandir todo</string>
+    <string name="collapse_layer">Contraer capa</string>
+    <string name="expand_layer">Expandir capa</string>
     <string name="add_layer">Añadir capa</string>
     <string name="no_layers">Aún no hay capas. Añade una para empezar tu mezcla.</string>
     <string name="max_layers">Puedes tener hasta 8 capas a la vez.</string>
