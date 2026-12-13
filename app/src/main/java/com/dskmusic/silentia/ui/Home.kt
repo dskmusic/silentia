@@ -92,7 +92,7 @@ fun HomeScreen(nav: Nav, onSleepMode: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             AppLogo(92.dp)
-            AppTitle(40.sp, animate = true)
+            AppTitle(40.sp, animate = false)
             Text(stringResource(R.string.tagline), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
 
             // El aviso médico vive arriba del todo en Ayuda (para despejar el inicio).
