@@ -34,6 +34,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -56,6 +57,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import com.dskmusic.silentia.Nav
 import com.dskmusic.silentia.R
+import com.dskmusic.silentia.SilentiaApp
 import com.dskmusic.silentia.data.DiaryEntry
 import com.dskmusic.silentia.data.Store
 import kotlinx.coroutines.Dispatchers
@@ -80,6 +82,7 @@ private fun fmtDay(millis: Long, pattern: String): String =
 @Composable
 fun DiaryScreen(nav: Nav) {
     val ctx = LocalContext.current
+    val p = SilentiaApp.prefs
     val scope = rememberCoroutineScope()
     val entries = remember { mutableStateListOf<DiaryEntry>().apply { addAll(Store.loadDiary(ctx)) } }
     var editingId by remember { mutableStateOf<String?>(null) }
@@ -165,6 +168,23 @@ fun DiaryScreen(nav: Nav) {
 
     Scaffold(topBar = { TopAppBar(title = { Text(stringResource(R.string.diary_title)) }, navigationIcon = { BackButton { nav.pop() } }) }) { pad ->
         Column(Modifier.padding(pad).padding(horizontal = 16.dp).hintedScroll(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            // Estadísticas locales (antes al pie de Inicio), arriba y centradas.
+            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    if (p.sessions > 0) Surface(shape = RoundedCornerShape(50), color = MaterialTheme.colorScheme.surfaceVariant) {
+                        Text(if (p.sessions == 1) stringResource(R.string.stats_one_session) else stringResource(R.string.stats_sessions, p.sessions.toString()), Modifier.padding(horizontal = 12.dp, vertical = 6.dp), style = MaterialTheme.typography.labelMedium, maxLines = 1)
+                    }
+                    if (p.playedMinutes >= 1f) Surface(shape = RoundedCornerShape(50), color = MaterialTheme.colorScheme.surfaceVariant) {
+                        Text(stringResource(R.string.stats_minutes, p.playedMinutes.toInt().toString()), Modifier.padding(horizontal = 12.dp, vertical = 6.dp), style = MaterialTheme.typography.labelMedium, maxLines = 1)
+                    }
+                    Surface(shape = RoundedCornerShape(50), color = MaterialTheme.colorScheme.surfaceVariant) {
+                        Text(
+                            if (p.tinnitusFreq > 0) stringResource(R.string.stats_tone, fmtFreq(p.tinnitusFreq)) else stringResource(R.string.no_tone_set),
+                            Modifier.padding(horizontal = 12.dp, vertical = 6.dp), style = MaterialTheme.typography.labelMedium, maxLines = 1,
+                        )
+                    }
+                }
+            }
             Text(stringResource(R.string.diary_intro), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Card(shape = RoundedCornerShape(20.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
                 Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {

@@ -41,7 +41,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -171,22 +170,7 @@ fun HomeScreen(nav: Nav, onSleepMode: () -> Unit) {
                 HomeCard(Icons.Default.Bedtime, R.string.home_sleep, R.string.sleep_hint, Modifier.weight(1f)) { onSleepMode() }
             }
 
-            // Estadísticas locales.
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                if (p.sessions > 0) Surface(shape = RoundedCornerShape(50), color = MaterialTheme.colorScheme.surfaceVariant) {
-                    Text(if (p.sessions == 1) stringResource(R.string.stats_one_session) else stringResource(R.string.stats_sessions, p.sessions.toString()), Modifier.padding(horizontal = 12.dp, vertical = 6.dp), style = MaterialTheme.typography.labelMedium)
-                }
-                if (p.playedMinutes >= 1f) Surface(shape = RoundedCornerShape(50), color = MaterialTheme.colorScheme.surfaceVariant) {
-                    Text(stringResource(R.string.stats_minutes, p.playedMinutes.toInt().toString()), Modifier.padding(horizontal = 12.dp, vertical = 6.dp), style = MaterialTheme.typography.labelMedium)
-                }
-                Surface(shape = RoundedCornerShape(50), color = MaterialTheme.colorScheme.surfaceVariant) {
-                    Text(
-                        if (p.tinnitusFreq > 0) stringResource(R.string.stats_tone, fmtFreq(p.tinnitusFreq)) else stringResource(R.string.no_tone_set),
-                        Modifier.padding(horizontal = 12.dp, vertical = 6.dp), style = MaterialTheme.typography.labelMedium,
-                    )
-                }
-            }
-            AttributionFooter()
+            AttributionFooter(Modifier.padding(top = 5.dp))
         }
         // Botones flotantes encima del contenido con scroll (después, para que reciban los toques).
         Row(Modifier.align(Alignment.TopEnd).padding(top = 4.dp, end = 4.dp)) {
