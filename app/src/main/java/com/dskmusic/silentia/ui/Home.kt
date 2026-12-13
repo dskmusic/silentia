@@ -24,6 +24,7 @@ import androidx.compose.material.icons.filled.Bedtime
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.material.icons.filled.Layers
+import androidx.compose.material.icons.filled.LibraryMusic
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Psychology
@@ -67,7 +68,6 @@ import com.dskmusic.silentia.R
 import com.dskmusic.silentia.Screen
 import com.dskmusic.silentia.SilentiaApp
 import com.dskmusic.silentia.audio.AudioController
-import com.dskmusic.silentia.audio.FactoryPresets
 import com.dskmusic.silentia.audio.PlayState
 
 private fun fmtRemaining(sec: Int): String {
@@ -128,7 +128,7 @@ fun HomeScreen(nav: Nav, onSleepMode: () -> Unit) {
             Card(shape = RoundedCornerShape(20.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
                 Box {
                     Column(Modifier.fillMaxWidth().padding(14.dp)) {
-                        Column(Modifier.padding(end = 48.dp)) {
+                        Column(Modifier.padding(end = 100.dp)) {
                             if (state == PlayState.STOPPED) {
                                 Text(stringResource(R.string.nothing_playing), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             } else {
@@ -148,28 +148,15 @@ fun HomeScreen(nav: Nav, onSleepMode: () -> Unit) {
                             }
                         }
                     }
-                    IconButton({ timerDlg = true }, Modifier.align(Alignment.TopEnd).padding(2.dp)) {
-                        Icon(Icons.Default.Timer, stringResource(R.string.timer_title), tint = MaterialTheme.colorScheme.primary)
+                    Row(Modifier.align(Alignment.TopEnd).padding(2.dp)) {
+                        IconButton({ nav.push(Screen.Presets) }) {
+                            Icon(Icons.Default.LibraryMusic, stringResource(R.string.presets), tint = MaterialTheme.colorScheme.primary)
+                        }
+                        IconButton({ timerDlg = true }) {
+                            Icon(Icons.Default.Timer, stringResource(R.string.timer_title), tint = MaterialTheme.colorScheme.primary)
+                        }
                     }
                 }
-            }
-
-            // Terapias rápidas de un toque.
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                val factory = FactoryPresets.all(p.tinnitusFreq)
-                OutlinedButton({
-                    factory.firstOrNull { it.key == "mask_day" }?.let { applyPreset(ctx, it) }
-                    AudioController.play(ctx)
-                }, Modifier.weight(1f)) { Text(stringResource(R.string.therapy_mask_short), maxLines = 1) }
-                OutlinedButton({
-                    factory.firstOrNull { it.key == "sleep" }?.let { applyPreset(ctx, it) }
-                    p.timerMin = -2
-                    AudioController.play(ctx)
-                }, Modifier.weight(1f)) { Text(stringResource(R.string.therapy_sleep_short), maxLines = 1) }
-                OutlinedButton({
-                    factory.firstOrNull { it.key == "rain" }?.let { applyPreset(ctx, it) }
-                    AudioController.play(ctx)
-                }, Modifier.weight(1f)) { Text(stringResource(R.string.therapy_relax_short), maxLines = 1) }
             }
 
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
