@@ -1,5 +1,6 @@
 package com.dskmusic.silentia.ui
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -9,10 +10,14 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.HelpOutline
 import androidx.compose.material.icons.filled.Bedtime
@@ -38,6 +43,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -61,7 +67,7 @@ private fun fmtRemaining(sec: Int): String {
 @Composable
 private fun HomeCard(icon: ImageVector, title: Int, hint: Int, modifier: Modifier = Modifier, onClick: () -> Unit) {
     Card(
-        modifier.fillMaxWidth().height(96.dp).clickable(onClick = onClick),
+        modifier.fillMaxWidth().heightIn(min = 104.dp).clickable(onClick = onClick),
         shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
     ) {
@@ -81,7 +87,7 @@ fun HomeScreen(nav: Nav, onSleepMode: () -> Unit) {
     val remaining = AudioController.remainingSec.intValue
     Box(Modifier.fillMaxSize().systemBarsPadding()) {
         Column(
-            Modifier.fillMaxSize().hintedScroll().padding(horizontal = 20.dp, vertical = 16.dp),
+            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
@@ -89,13 +95,7 @@ fun HomeScreen(nav: Nav, onSleepMode: () -> Unit) {
             AppTitle(40.sp, animate = false)
             Text(stringResource(R.string.tagline), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
 
-            // Aviso médico breve, siempre visible (no es un dispositivo médico).
-            Card(shape = RoundedCornerShape(16.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
-                Row(Modifier.fillMaxWidth().padding(12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Icon(Icons.Default.Shield, null, Modifier.size(28.dp), tint = MaterialTheme.colorScheme.primary)
-                    Text(stringResource(R.string.disclaimer_short), style = MaterialTheme.typography.bodySmall)
-                }
-            }
+            // El aviso médico vive arriba del todo en Ayuda (para despejar el inicio).
 
             // Estado de la reproducción (también controlable desde aquí).
             Card(shape = RoundedCornerShape(20.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
@@ -126,16 +126,16 @@ fun HomeScreen(nav: Nav, onSleepMode: () -> Unit) {
                 OutlinedButton({
                     factory.firstOrNull { it.key == "mask_day" }?.let { applyPreset(ctx, it) }
                     AudioController.play(ctx)
-                }, Modifier.weight(1f)) { Text(stringResource(R.string.therapy_mask), maxLines = 1) }
+                }, Modifier.weight(1f)) { Text(stringResource(R.string.therapy_mask_short), maxLines = 1) }
                 OutlinedButton({
                     factory.firstOrNull { it.key == "sleep" }?.let { applyPreset(ctx, it) }
                     p.timerMin = -2
                     AudioController.play(ctx)
-                }, Modifier.weight(1f)) { Text(stringResource(R.string.therapy_sleep), maxLines = 1) }
+                }, Modifier.weight(1f)) { Text(stringResource(R.string.therapy_sleep_short), maxLines = 1) }
                 OutlinedButton({
                     factory.firstOrNull { it.key == "rain" }?.let { applyPreset(ctx, it) }
                     AudioController.play(ctx)
-                }, Modifier.weight(1f)) { Text(stringResource(R.string.therapy_relax), maxLines = 1) }
+                }, Modifier.weight(1f)) { Text(stringResource(R.string.therapy_relax_short), maxLines = 1) }
             }
 
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -154,7 +154,7 @@ fun HomeScreen(nav: Nav, onSleepMode: () -> Unit) {
             // Estadísticas locales.
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 if (p.sessions > 0) Surface(shape = RoundedCornerShape(50), color = MaterialTheme.colorScheme.surfaceVariant) {
-                    Text(stringResource(R.string.stats_sessions, p.sessions.toString()), Modifier.padding(horizontal = 12.dp, vertical = 6.dp), style = MaterialTheme.typography.labelMedium)
+                    Text(if (p.sessions == 1) stringResource(R.string.stats_one_session) else stringResource(R.string.stats_sessions, p.sessions.toString()), Modifier.padding(horizontal = 12.dp, vertical = 6.dp), style = MaterialTheme.typography.labelMedium)
                 }
                 if (p.playedMinutes >= 1f) Surface(shape = RoundedCornerShape(50), color = MaterialTheme.colorScheme.surfaceVariant) {
                     Text(stringResource(R.string.stats_minutes, p.playedMinutes.toInt().toString()), Modifier.padding(horizontal = 12.dp, vertical = 6.dp), style = MaterialTheme.typography.labelMedium)
@@ -170,9 +170,9 @@ fun HomeScreen(nav: Nav, onSleepMode: () -> Unit) {
             AttributionFooter()
         }
         // Botones flotantes encima del contenido con scroll (después, para que reciban los toques).
-        Row(Modifier.align(Alignment.TopEnd)) {
-            IconButton({ nav.push(Screen.Help) }) { Icon(Icons.AutoMirrored.Filled.HelpOutline, stringResource(R.string.help)) }
-            IconButton({ nav.push(Screen.Settings) }) { Icon(Icons.Default.Settings, stringResource(R.string.settings)) }
+        Row(Modifier.align(Alignment.TopEnd).padding(top = 4.dp, end = 4.dp)) {
+            IconButton({ nav.push(Screen.Help) }, Modifier.padding(2.dp).clip(CircleShape).background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.92f))) { Icon(Icons.AutoMirrored.Filled.HelpOutline, stringResource(R.string.help)) }
+            IconButton({ nav.push(Screen.Settings) }, Modifier.padding(2.dp).clip(CircleShape).background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.92f))) { Icon(Icons.Default.Settings, stringResource(R.string.settings)) }
         }
     }
 }

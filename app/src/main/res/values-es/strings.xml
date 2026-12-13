@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Silentia by DSK</string>
-    <string name="tagline">Calma tu acúfeno con sonido generado en tu dispositivo, 100%% sin conexión.</string>
+    <string name="tagline" formatted="false">Calma tu acúfeno con sonido generado en tu dispositivo, 100% sin conexión.</string>
     <string name="made_with">Made with ❤️ by</string>
 
     <!-- Generic -->
@@ -44,7 +44,7 @@
     <string name="about">Acerca de</string>
     <string name="privacy_note">Todo queda en tu dispositivo: sin cuenta, sin anuncios, sin analítica, sin rastreo y ni siquiera conexión a internet. Silentia no es un dispositivo médico y no cura ni trata el acúfeno.</string>
     <string name="licenses_note">Librerías: AndroidX, Jetpack Compose y coroutines de Kotlin (Apache-2.0). Consulta NOTICE en el repositorio.</string>
-    <string name="privacy_short">100%% en el dispositivo. Nada sale de tu móvil.</string>
+    <string name="privacy_short" formatted="false">100% en el dispositivo. Nada sale de tu móvil.</string>
     <string name="hint_scroll">Rebote de aviso al desplazar</string>
     <string name="hint_scroll_hint">Cuando una pantalla tiene más contenido, se mueve un poco una vez al entrar para indicarlo.</string>
 
@@ -84,12 +84,20 @@
     <string name="now_playing">Sonando ahora</string>
     <string name="nothing_playing">Ahora mismo no suena nada</string>
     <string name="stats_sessions">%1$s sesiones</string>
+    <string name="stats_one_session">1 sesión</string>
     <string name="stats_minutes">%1$s minutos escuchados</string>
     <string name="stats_tone">Tu tono: %1$s Hz</string>
     <string name="no_tone_set">Aún no hay tono guardado</string>
     <string name="therapy_mask">Enmascarar mi acúfeno</string>
     <string name="therapy_sleep">Ayudarme a dormir</string>
     <string name="therapy_relax">Lluvia para relajarme</string>
+    <string name="therapy_mask_short">Enmascarar</string>
+    <string name="therapy_sleep_short">Dormir</string>
+    <string name="therapy_relax_short">Lluvia</string>
+    <string name="export_short">Exportar</string>
+    <string name="diary_volume_short">Volumen</string>
+    <string name="diary_annoyance_short">Molestia</string>
+    <string name="diary_sleep_short">Sueño</string>
     <string name="sleep_hint">Toca en cualquier sitio para salir del modo sueño</string>
 
     <!-- Mixer -->
@@ -182,7 +190,7 @@
     <string name="kids_lower">Más grave</string>
     <string name="kids_higher">Más agudo</string>
     <string name="kids_fine_hint">Usa las flechas grandes para acercarte a tu pitido.</string>
-    <string name="kids_save">Guardar mi pitido</string>
+    <string name="kids_save">Guardar</string>
     <string name="kids_adult_t">Solo adultos</string>
     <string name="kids_adult_b">¿Guardar esta frecuencia en el perfil?</string>
     <string name="kids_saved_ok">¡Pitido guardado!</string>
@@ -291,7 +299,7 @@
     <string name="tut3_t">Escucha con seguridad</string>
     <string name="tut3_b">La reproducción siempre entra con fundido, un limitador pone techo al nivel máximo tras una breve calibración y el temporizador de sueño apaga el sonido con suavidad. Mantén el volumen bajo y haz pausas.</string>
     <string name="tut4_t">Sigue tu evolución, en privado</string>
-    <string name="tut4_b">Anota volumen percibido, molestia y sueño en el diario para detectar patrones. Todo —sonidos, diario y ajustes— queda 100%% sin conexión en tu dispositivo.</string>
+    <string name="tut4_b" formatted="false">Anota volumen percibido, molestia y sueño en el diario para detectar patrones. Todo —sonidos, diario y ajustes— queda 100% sin conexión en tu dispositivo.</string>
 
     <!-- Help -->
     <string name="help_intro">Toca una tarjeta para desplegarla. Empieza por la primera: qué es el acúfeno y qué puede (y qué no puede) hacer esta app por ti.</string>

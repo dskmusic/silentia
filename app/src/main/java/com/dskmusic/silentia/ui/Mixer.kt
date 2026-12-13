@@ -199,7 +199,7 @@ fun MixerScreen(nav: Nav, onSleepMode: () -> Unit) {
                         Icon(Icons.Default.Stop, null); Text(stringResource(R.string.stop), Modifier.padding(start = 8.dp), maxLines = 1)
                     }
                     OutlinedButton({ nav.push(Screen.Export) }) {
-                        Icon(Icons.Default.Download, null); Text(stringResource(R.string.export_title), Modifier.padding(start = 8.dp), maxLines = 1)
+                        Icon(Icons.Default.Download, null); Text(stringResource(R.string.export_short), Modifier.padding(start = 8.dp), maxLines = 1)
                     }
                     IconButton(onSleepMode) { Icon(Icons.Default.Bedtime, stringResource(R.string.home_sleep)) }
                 }

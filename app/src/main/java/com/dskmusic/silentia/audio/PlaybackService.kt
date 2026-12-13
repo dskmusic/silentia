@@ -156,7 +156,7 @@ class PlaybackService : Service() {
             AudioTrack.Builder()
                 .setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build())
                 .setAudioFormat(AudioFormat.Builder().setEncoding(AudioFormat.ENCODING_PCM_16BIT).setSampleRate(SAMPLE_RATE).setChannelMask(ch).build())
-                .setBufferSizeInBytes(maxOf(minBuf, SAMPLE_RATE * 2 / 5))
+                .setBufferSizeInBytes(maxOf(minBuf, SAMPLE_RATE * 4)) // ~1 s de margen contra underruns
                 .setTransferMode(AudioTrack.MODE_STREAM)
                 .build()
         } catch (e: Exception) { Log.e("Silentia", "track", e); null }
@@ -239,6 +239,8 @@ class PlaybackService : Service() {
     }
 
     private fun pump(t: AudioTrack) {
+        // Prioridad de hilo de audio: sin ella el sistema puede hambrientar al bucle y se oyen cortes.
+        runCatching { android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_AUDIO) }
         val chunk = 1024
         val fbuf = FloatArray(chunk * 2)
         val sbuf = ShortArray(chunk * 2)

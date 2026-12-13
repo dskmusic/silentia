@@ -9,6 +9,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -235,7 +236,7 @@ fun DiaryScreen(nav: Nav) {
                 label = { Text(stringResource(R.string.search)) },
                 leadingIcon = { Icon(Icons.Default.Search, null) },
             )
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton({
                     selecting = !selecting
                     if (!selecting) selected.clear()
@@ -245,7 +246,6 @@ fun DiaryScreen(nav: Nav) {
                         Icon(Icons.Default.Delete, null); Text(stringResource(R.string.diary_delete_selected), Modifier.padding(start = 8.dp), maxLines = 1)
                     }
                 }
-                Box(Modifier.weight(1f))
                 OutlinedButton({ csvLauncher.launch("silentia-diary.csv") }, enabled = entries.isNotEmpty()) {
                     Icon(Icons.Default.Download, null); Text(stringResource(R.string.diary_export_csv), Modifier.padding(start = 8.dp), maxLines = 1)
                 }
@@ -278,9 +278,9 @@ fun DiaryScreen(nav: Nav) {
                             Text(fmtDay(e.dateMillis, "EEE d MMM yyyy"), style = MaterialTheme.typography.titleSmall)
                             if (e.note.isNotBlank()) Text(e.note, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2)
                             Row(Modifier.padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(18.dp)) {
-                                MiniStat(stringResource(R.string.diary_volume), e.volume)
-                                MiniStat(stringResource(R.string.diary_annoyance), e.annoyance)
-                                MiniStat(stringResource(R.string.diary_sleep), e.sleep)
+                                MiniStat(stringResource(R.string.diary_volume_short), e.volume)
+                                MiniStat(stringResource(R.string.diary_annoyance_short), e.annoyance)
+                                MiniStat(stringResource(R.string.diary_sleep_short), e.sleep)
                             }
                         }
                         if (!selecting) IconButton({ deleteOne = e }) { Icon(Icons.Default.Delete, stringResource(R.string.delete)) }

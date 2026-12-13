@@ -4,6 +4,8 @@ import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
@@ -13,8 +15,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.ChevronLeft
@@ -48,6 +52,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -120,7 +125,7 @@ fun PitchScreen(nav: Nav) {
     }
 
     Scaffold(topBar = { TopAppBar(title = { Text(stringResource(R.string.pitch_title)) }, navigationIcon = { BackButton { nav.pop() } }) }) { pad ->
-        Column(Modifier.padding(pad).padding(horizontal = 16.dp).hintedScroll(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(Modifier.padding(pad).padding(horizontal = 16.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Chip(!kids, {
                     if (kids) { kids = false; p.pitchKids = false; stopAll() }
@@ -226,10 +231,10 @@ private fun AdultPitch(
             }
         }
     }
-    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        Button(onSave, Modifier.weight(1f)) { Icon(Icons.Default.Check, null); Text(stringResource(R.string.pitch_save), Modifier.padding(start = 8.dp), maxLines = 1) }
-        OutlinedButton(onUseNotch, Modifier.weight(1f)) {
-            Icon(Icons.Default.GraphicEq, null); Text(stringResource(R.string.pitch_use_notch), Modifier.padding(start = 8.dp), maxLines = 1)
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Button(onSave, Modifier.fillMaxWidth()) { Icon(Icons.Default.Check, null); Text(stringResource(R.string.pitch_save), Modifier.padding(start = 8.dp)) }
+        OutlinedButton(onUseNotch, Modifier.fillMaxWidth()) {
+            Icon(Icons.Default.GraphicEq, null); Text(stringResource(R.string.pitch_use_notch), Modifier.padding(start = 8.dp))
         }
     }
     Text(stringResource(R.string.pitch_safety), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -256,13 +261,30 @@ private fun KidsPitch(
         contentAlignment = Alignment.Center,
     ) {
         Box(Modifier.size(150.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primary.copy(alpha = 0.18f)))
+        // Estrellas fijas del cielo del cohete.
+        Box(Modifier.size(7.dp).align(Alignment.TopStart).offset(x = 42.dp, y = 30.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.85f)))
+        Box(Modifier.size(5.dp).align(Alignment.TopStart).offset(x = 96.dp, y = 64.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.6f)))
+        Box(Modifier.size(6.dp).align(Alignment.TopEnd).offset(x = (-52.dp), y = 44.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.75f)))
+        Box(Modifier.size(5.dp).align(Alignment.BottomStart).offset(x = 64.dp, y = (-36.dp)).clip(CircleShape).background(Color.White.copy(alpha = 0.55f)))
+        Box(Modifier.size(7.dp).align(Alignment.BottomEnd).offset(x = (-88.dp), y = (-58.dp)).clip(CircleShape).background(Color.White.copy(alpha = 0.7f)))
         Icon(
             Icons.Default.RocketLaunch, null,
             Modifier.size(110.dp).offset(y = (-ratio * 64f).dp),
             tint = MaterialTheme.colorScheme.primary,
         )
     }
-    Text("${fmtFreq(freq)} Hz", style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.primary, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+    Text("${fmtFreq(freq)} Hz", style = MaterialTheme.typography.headlineLarge, color = MaterialTheme.colorScheme.primary, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+    // Escala grave→agudo: la marca sube con la frecuencia, para ver de un vistazo dónde va el pitido.
+    BoxWithConstraints(Modifier.fillMaxWidth().height(34.dp)) {
+        Box(Modifier.fillMaxWidth().height(10.dp).align(Alignment.Center).clip(RoundedCornerShape(5.dp)).background(MaterialTheme.colorScheme.surfaceVariant))
+        val markerX = (maxWidth * ratio - 13.dp).coerceAtLeast(0.dp)
+        Box(Modifier.size(26.dp).align(Alignment.CenterStart).offset(x = markerX).clip(CircleShape).background(MaterialTheme.colorScheme.primary))
+        Box(Modifier.size(10.dp).align(Alignment.CenterStart).offset(x = markerX + 8.dp).clip(CircleShape).background(Color.White))
+    }
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+        Text(stringResource(R.string.kids_lower), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(stringResource(R.string.kids_higher), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
     if (sweeping) {
         Button(onSweepStop, Modifier.fillMaxWidth().height(76.dp)) {
             Text(stringResource(R.string.kids_stop), fontSize = 20.sp, maxLines = 1)
@@ -275,21 +297,21 @@ private fun KidsPitch(
     }
     Text(stringResource(R.string.kids_fine_hint), style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        OutlinedButton({ onAdjust(1f / 1.02f) }, Modifier.weight(1f).height(72.dp)) {
-            Icon(Icons.Default.ChevronLeft, null, Modifier.size(32.dp))
-            Text(stringResource(R.string.kids_lower), Modifier.padding(start = 6.dp), fontSize = 18.sp, maxLines = 1)
+        OutlinedButton({ onAdjust(1f / 1.02f) }, Modifier.weight(1f).height(72.dp), contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)) {
+            Icon(Icons.Default.ChevronLeft, null, Modifier.size(28.dp))
+            Text(stringResource(R.string.kids_lower), Modifier.padding(start = 4.dp), fontSize = 17.sp, maxLines = 1)
         }
-        OutlinedButton({ onAdjust(1.02f) }, Modifier.weight(1f).height(72.dp)) {
-            Text(stringResource(R.string.kids_higher), Modifier.padding(end = 6.dp), fontSize = 18.sp, maxLines = 1)
-            Icon(Icons.Default.ChevronRight, null, Modifier.size(32.dp))
+        OutlinedButton({ onAdjust(1.02f) }, Modifier.weight(1f).height(72.dp), contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)) {
+            Text(stringResource(R.string.kids_higher), Modifier.padding(end = 4.dp), fontSize = 17.sp, maxLines = 1)
+            Icon(Icons.Default.ChevronRight, null, Modifier.size(28.dp))
         }
     }
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        OutlinedButton(onTogglePlay, Modifier.weight(1f).height(56.dp)) {
+        OutlinedButton(onTogglePlay, Modifier.weight(1f).height(56.dp), contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)) {
             if (playing) { Icon(Icons.Default.Stop, null); Text(stringResource(R.string.stop), Modifier.padding(start = 8.dp), maxLines = 1) }
             else { Icon(Icons.Default.PlayArrow, null); Text(stringResource(R.string.play), Modifier.padding(start = 8.dp), maxLines = 1) }
         }
-        Button(onSave, Modifier.weight(1f).height(56.dp)) {
+        Button(onSave, Modifier.weight(1f).height(56.dp), contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)) {
             Icon(Icons.Default.Check, null); Text(stringResource(R.string.kids_save), Modifier.padding(start = 8.dp), maxLines = 1)
         }
     }

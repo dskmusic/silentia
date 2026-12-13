@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Silentia by DSK</string>
-    <string name="tagline">Calm your tinnitus with sound generated on your device — 100%% offline.</string>
+    <string name="tagline" formatted="false">Calm your tinnitus with sound generated on your device — 100% offline.</string>
     <string name="made_with">Made with ❤️ by</string>
 
     <!-- Generic -->
@@ -44,7 +44,7 @@
     <string name="about">About</string>
     <string name="privacy_note">Everything stays on your device: no account, no ads, no analytics, no tracking and not even an internet connection. Silentia is not a medical device and does not cure or treat tinnitus.</string>
     <string name="licenses_note">Libraries: AndroidX, Jetpack Compose and Kotlin coroutines (Apache-2.0). See NOTICE in the repository.</string>
-    <string name="privacy_short">100%% on-device. Nothing leaves your phone.</string>
+    <string name="privacy_short" formatted="false">100% on-device. Nothing leaves your phone.</string>
     <string name="hint_scroll">Scroll hint bounce</string>
     <string name="hint_scroll_hint">When a screen has more content, it nudges once on entry to show it.</string>
 
@@ -84,12 +84,20 @@
     <string name="now_playing">Now playing</string>
     <string name="nothing_playing">Nothing is playing right now</string>
     <string name="stats_sessions">%1$s sessions</string>
+    <string name="stats_one_session">1 session</string>
     <string name="stats_minutes">%1$s minutes listened</string>
     <string name="stats_tone">Your tone: %1$s Hz</string>
     <string name="no_tone_set">No tone saved yet</string>
     <string name="therapy_mask">Mask my tinnitus</string>
     <string name="therapy_sleep">Help me sleep</string>
     <string name="therapy_relax">Rain to relax</string>
+    <string name="therapy_mask_short">Mask</string>
+    <string name="therapy_sleep_short">Sleep</string>
+    <string name="therapy_relax_short">Rain</string>
+    <string name="export_short">Export</string>
+    <string name="diary_volume_short">Volume</string>
+    <string name="diary_annoyance_short">Annoyance</string>
+    <string name="diary_sleep_short">Sleep</string>
     <string name="sleep_hint">Tap anywhere to exit sleep mode</string>
 
     <!-- Mixer -->
@@ -182,7 +190,7 @@
     <string name="kids_lower">Lower</string>
     <string name="kids_higher">Higher</string>
     <string name="kids_fine_hint">Use the big arrows to get closer to your beep.</string>
-    <string name="kids_save">Save my beep</string>
+    <string name="kids_save">Save it</string>
     <string name="kids_adult_t">Grown-ups only</string>
     <string name="kids_adult_b">Save this frequency to the profile?</string>
     <string name="kids_saved_ok">Beep saved!</string>
@@ -291,7 +299,7 @@
     <string name="tut3_t">Listen safely</string>
     <string name="tut3_b">Playback always fades in, a limiter caps the maximum level after a short calibration, and the sleep timer fades out gently. Keep the volume low and take breaks.</string>
     <string name="tut4_t">Track and keep private</string>
-    <string name="tut4_b">Log perceived volume, annoyance and sleep in the diary to spot patterns. Everything — sounds, diary and settings — stays 100%% offline on your device.</string>
+    <string name="tut4_b" formatted="false">Log perceived volume, annoyance and sleep in the diary to spot patterns. Everything — sounds, diary and settings — stays 100% offline on your device.</string>
 
     <!-- Help -->
     <string name="help_intro">Tap a card to expand it. Start with the first one: what tinnitus is and what this app can (and cannot) do for you.</string>

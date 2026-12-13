@@ -62,7 +62,9 @@ class Filter {
 
     fun hp(freq: Float, q: Float = 0.7071f) {
         val (c, a) = base(freq, q)
-        norm((1 + c) / 2, -(1 - c), (1 + c) / 2, 1 + a, -2 * c, 1 - a)
+        // OJO: el término central del paso alto RBJ es -(1+cos), no -(1-cos): con el signo
+        // cambiado el filtro se convierte en un integrador inestable (ganancia continua enorme).
+        norm((1 + c) / 2, -(1 + c), (1 + c) / 2, 1 + a, -2 * c, 1 - a)
     }
 
     fun notch(freq: Float, q: Float) {
@@ -117,7 +119,7 @@ class Generator(seed: Long) {
 
     // Naturaleza.
     private var swellPh = rng.nextDouble() * 6.28
-    private var dropCountdown = 0L; private var dropPh = 0.0; private var dropFreq = 1800f; private var dropRemain = 0L
+    private var dropCountdown = 0L; private var dropPh = 0.0; private var dropFreq = 1800f; private var dropRemain = 0L; private var dropAge = 0L
     private var thunderCountdown = (SAMPLE_RATE * 6).toLong(); private var thunderPh = 0.0; private var thunderRemain = 0L
     private var crackleRemain = 0L; private var crackleEnv = 0f
     private var windCounter = 0
@@ -164,7 +166,7 @@ class Generator(seed: Long) {
             2 -> { brownLast = (brownLast + 0.02f * w) / 1.02f; brownLast * 3.2f }
             3 -> { val b = (w - prevWhite) * 0.28f; prevWhite = w; b }
             4 -> greyLp.process(greyHp.process(w)) * 0.45f
-            else -> greenBp.process(w) * 0.6f
+            else -> greenBp.process(w) * 1.5f
         }
     }
 
@@ -174,12 +176,16 @@ class Generator(seed: Long) {
             dropFreq = freqMin + rng.nextFloat() * (freqMax - freqMin)
             dropRemain = (SAMPLE_RATE * 0.035f).toLong()
             dropPh = 0.0
+            dropAge = 0L
         }
         if (dropRemain <= 0) return 0f
         dropRemain--
+        dropAge++
         dropPh += 2.0 * PI * dropFreq / SAMPLE_RATE
         val env = dropRemain / (SAMPLE_RATE * 0.035f)
-        return (sin(dropPh) * env * gain).toFloat()
+        // ataque suave de 4 ms: sin él el primer paso del seno suena a clic
+        val attack = (dropAge.toFloat() / (SAMPLE_RATE * 0.004f)).coerceAtMost(1f)
+        return (sin(dropPh) * env * attack * gain).toFloat()
     }
 
     /** Sonidos de naturaleza sintetizados (mono). 0 lluvia 1 tormenta 2 olas 3 viento 4 arroyo 5 fuego 6 grillos. */
@@ -192,7 +198,7 @@ class Generator(seed: Long) {
             }
             1 -> { // tormenta: marrón con oleaje lento y truenos lejanos ocasionales
                 swellPh += 2.0 * PI * 0.05 / SAMPLE_RATE
-                var v = noiseColor(2) * (0.55f + 0.45f * sin(swellPh).toFloat())
+                var v = noiseColor(2) * (0.7f + 0.3f * sin(swellPh).toFloat())
                 if (--thunderCountdown <= 0) {
                     thunderCountdown = (SAMPLE_RATE * (7f + rng.nextFloat() * 18f)).toLong()
                     thunderRemain = (SAMPLE_RATE * 3f).toLong()
@@ -220,12 +226,12 @@ class Generator(seed: Long) {
                     windBp.bp(c.coerceIn(220f, 1400f), 0.6f)
                 }
                 val gust = 0.5f + 0.5f * sin((sampleCount / SAMPLE_RATE.toFloat() * 0.03f * 2f * PI.toFloat()))
-                windBp.process(white()) * (0.25f + 0.75f * gust) * 0.7f
+                windBp.process(white()) * (0.35f + 0.65f * gust) * 1.6f
             }
             4 -> { // arroyo: rosa con agudos y chispas de agua frecuentes y quedas
                 val p = pink(white())
                 streamHp += 0.08f * (p - streamHp)
-                (p - streamHp) * -1.4f + droplet(0.12f, 1800f, 3800f, 0.12f)
+                (p - streamHp) * -0.9f + droplet(0.12f, 1800f, 3800f, 0.12f)
             }
             5 -> { // fuego: marrón grave con crujidos aleatorios
                 val b = noiseColor(2)
@@ -249,7 +255,7 @@ class Generator(seed: Long) {
                 val target = if (active && pulse) 1f else 0f
                 cricketEnv += 0.06f * (target - cricketEnv)
                 ph1 += 2.0 * PI * 4300.0 / SAMPLE_RATE
-                ((sin(ph1) * 0.14f + sin(ph1 * 2.0) * 0.035f) * cricketEnv).toFloat()
+                ((sin(ph1) * 0.20f + sin(ph1 * 2.0) * 0.05f) * cricketEnv).toFloat()
             }
         }
     }
@@ -379,6 +385,8 @@ class SynthMixer {
     @Volatile var ducked: Boolean = false               // otra app pide paso: baja el volumen
 
     private val gens = HashMap<String, Generator>()
+    private var cachedSnapshot: List<SoundLayer>? = null
+    private var cachedGens: List<Generator> = emptyList()
     private val scratch = FloatArray(2)
     private val eqL = Array(5) { Filter() }
     private val eqR = Array(5) { Filter() }
@@ -388,6 +396,8 @@ class SynthMixer {
 
     fun reset() {
         gens.clear()
+        cachedSnapshot = null
+        cachedGens = emptyList()
         posFrames = 0L
         masterSm = 0f
         eqApplied = FloatArray(5) { Float.NaN }
@@ -416,10 +426,18 @@ class SynthMixer {
         ensureEq()
         val snapshot = layers
         val hasEq = eqApplied.any { abs(it) > 0.01f }
-        val gl = ArrayList<Generator>(snapshot.size)
-        for (layer in snapshot) {
-            val key = layer.id + "|" + layer.kind.name
-            gl.add(gens.getOrPut(key) { Generator(987654321L + layer.id.hashCode() * 31L + layer.kind.ordinal.toLong()) })
+        // La lista de generadores se reutiliza mientras sea la misma lista de capas (sin alocar por bloque).
+        val gl: List<Generator> = if (snapshot === cachedSnapshot) {
+            cachedGens
+        } else {
+            val built = ArrayList<Generator>(snapshot.size)
+            for (layer in snapshot) {
+                val key = layer.id + "|" + layer.kind.name
+                built.add(gens.getOrPut(key) { Generator(987654321L + layer.id.hashCode() * 31L + layer.kind.ordinal.toLong()) })
+            }
+            cachedSnapshot = snapshot
+            cachedGens = built
+            built
         }
         val ceil = ceiling.coerceIn(0.05f, 0.98f)
         val limStart = ceil * 0.8f

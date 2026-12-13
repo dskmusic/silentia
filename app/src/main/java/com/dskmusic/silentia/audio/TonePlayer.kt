@@ -38,7 +38,7 @@ object TonePlayer {
             AudioTrack.Builder()
                 .setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build())
                 .setAudioFormat(AudioFormat.Builder().setEncoding(AudioFormat.ENCODING_PCM_16BIT).setSampleRate(SAMPLE_RATE).setChannelMask(ch).build())
-                .setBufferSizeInBytes(maxOf(minBuf, SAMPLE_RATE / 2))
+                .setBufferSizeInBytes(maxOf(minBuf, SAMPLE_RATE * 2))
                 .setTransferMode(AudioTrack.MODE_STREAM)
                 .build()
         } catch (e: Exception) { Log.e("Silentia", "preview track", e); return }
@@ -52,6 +52,7 @@ object TonePlayer {
     fun setGain(g: Float) { gainTarget = g.coerceIn(0f, 1f) }
 
     private fun pump(t: AudioTrack) {
+        runCatching { android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_AUDIO) }
         val frames = 1024
         val buf = ShortArray(frames * 2)
         val scratch = FloatArray(2)
