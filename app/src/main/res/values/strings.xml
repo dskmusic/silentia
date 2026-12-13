@@ -170,6 +170,15 @@
     <string name="preset_mask_night">Mask tinnitus · Night</string>
     <string name="preset_rain">Calm rain</string>
     <string name="preset_waves">Calm waves</string>
+    <string name="preset_deep_sleep">Deep sleep</string>
+    <string name="preset_night_rain">Night rain</string>
+    <string name="preset_sea_wind">Sea &amp; wind</string>
+    <string name="preset_forest">Forest stream</string>
+    <string name="preset_fireplace">Fireplace</string>
+    <string name="preset_far_storm">Distant storm</string>
+    <string name="preset_zen_garden">Zen garden</string>
+    <string name="preset_binaural_alpha">Binaural alpha</string>
+    <string name="preset_mask_office">Mask · Office</string>
 
     <!-- Pitch matching -->
     <string name="pitch_title">Find my tone</string>

@@ -170,6 +170,15 @@
     <string name="preset_mask_night">Enmascarar acúfeno · Noche</string>
     <string name="preset_rain">Lluvia calma</string>
     <string name="preset_waves">Olas calmas</string>
+    <string name="preset_deep_sleep">Sueño profundo</string>
+    <string name="preset_night_rain">Lluvia nocturna</string>
+    <string name="preset_sea_wind">Mar y viento</string>
+    <string name="preset_forest">Arroyo del bosque</string>
+    <string name="preset_fireplace">Fuego de chimenea</string>
+    <string name="preset_far_storm">Tormenta lejana</string>
+    <string name="preset_zen_garden">Jardín zen</string>
+    <string name="preset_binaural_alpha">Alfa binaural</string>
+    <string name="preset_mask_office">Enmascarar · Oficina</string>
 
     <!-- Pitch matching -->
     <string name="pitch_title">Buscar mi tono</string>

@@ -87,6 +87,15 @@ fun presetNameRes(key: String): Int? = when (key) {
     "mask_night" -> R.string.preset_mask_night
     "rain" -> R.string.preset_rain
     "waves" -> R.string.preset_waves
+    "deep_sleep" -> R.string.preset_deep_sleep
+    "night_rain" -> R.string.preset_night_rain
+    "sea_wind" -> R.string.preset_sea_wind
+    "forest" -> R.string.preset_forest
+    "fireplace" -> R.string.preset_fireplace
+    "far_storm" -> R.string.preset_far_storm
+    "zen_garden" -> R.string.preset_zen_garden
+    "binaural_alpha" -> R.string.preset_binaural_alpha
+    "mask_office" -> R.string.preset_mask_office
     else -> null
 }
 
@@ -190,16 +199,17 @@ fun MixerScreen(nav: Nav, onSleepMode: () -> Unit) {
         topBar = { TopAppBar(title = { Text(stringResource(R.string.mixer_title)) }, navigationIcon = { BackButton { nav.pop() } }) },
         bottomBar = {
             Surface(color = MaterialTheme.colorScheme.surfaceVariant) {
+                // Play protagonista con su texto; parar/exportar/dormir como iconos con descripción (no lo aplastan).
                 Row(Modifier.fillMaxWidth().navigationBarsPadding().padding(12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     Button({ AudioController.toggle(ctx) }, Modifier.weight(1f)) {
                         if (state == PlayState.PLAYING) { Icon(Icons.Default.Pause, null); Text(stringResource(R.string.pause), Modifier.padding(start = 8.dp), maxLines = 1) }
                         else { Icon(Icons.Default.PlayArrow, null); Text(stringResource(R.string.play), Modifier.padding(start = 8.dp), maxLines = 1) }
                     }
-                    OutlinedButton({ AudioController.stop(ctx) }, enabled = state != PlayState.STOPPED) {
-                        Icon(Icons.Default.Stop, null); Text(stringResource(R.string.stop), Modifier.padding(start = 8.dp), maxLines = 1)
+                    OutlinedButton({ AudioController.stop(ctx) }, enabled = state != PlayState.STOPPED, contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 14.dp, vertical = 10.dp)) {
+                        Icon(Icons.Default.Stop, stringResource(R.string.stop))
                     }
-                    OutlinedButton({ nav.push(Screen.Export) }) {
-                        Icon(Icons.Default.Download, null); Text(stringResource(R.string.export_short), Modifier.padding(start = 8.dp), maxLines = 1)
+                    OutlinedButton({ nav.push(Screen.Export) }, contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 14.dp, vertical = 10.dp)) {
+                        Icon(Icons.Default.Download, stringResource(R.string.export_short))
                     }
                     IconButton(onSleepMode) { Icon(Icons.Default.Bedtime, stringResource(R.string.home_sleep)) }
                 }
@@ -208,7 +218,8 @@ fun MixerScreen(nav: Nav, onSleepMode: () -> Unit) {
     ) { pad ->
         Column(Modifier.padding(pad).padding(horizontal = 16.dp).hintedScroll(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Section(R.string.presets)
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            // Fila deslizable de una sola línea: con 16 presets no ocupan media pantalla.
+            Row(Modifier.horizontalScrollCompat(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 factory.forEach { pr ->
                     Chip(AudioController.lastPresetId == pr.id, {
                         applyPreset(ctx, pr); syncFrom(pr)
@@ -218,7 +229,7 @@ fun MixerScreen(nav: Nav, onSleepMode: () -> Unit) {
             val favs = (factory + userPresets).filter { it.id in p.favorites }
             if (favs.isNotEmpty()) {
                 Section(R.string.fav_title)
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(Modifier.horizontalScrollCompat(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     favs.forEach { pr ->
                         Chip(AudioController.lastPresetId == pr.id && pr.key != "user", {
                             applyPreset(ctx, pr); syncFrom(pr)
@@ -261,9 +272,11 @@ fun MixerScreen(nav: Nav, onSleepMode: () -> Unit) {
                     }
                 }
             }
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Box(Modifier.weight(1f)) { Section(R.string.layers) }
-                Text("${layers.size}/8", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Surface(shape = androidx.compose.foundation.shape.RoundedCornerShape(50), color = MaterialTheme.colorScheme.primaryContainer) {
+                    Text("${layers.size}/8", Modifier.padding(horizontal = 12.dp, vertical = 6.dp), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onPrimaryContainer)
+                }
                 OutlinedButton({ addDlg = true }, enabled = layers.size < 8) {
                     Icon(Icons.Default.Add, null); Text(stringResource(R.string.add_layer), Modifier.padding(start = 6.dp), maxLines = 1)
                 }

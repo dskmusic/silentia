@@ -22,8 +22,6 @@
 <img src=".github/images/es/01.jpg" width="180" />
 <img src=".github/images/es/02.jpg" width="180" />
 <img src=".github/images/es/03.jpg" width="180" />
-<img src=".github/images/es/04.jpg" width="180" />
-<img src=".github/images/es/05.jpg" width="180" />
 </p>
 
 ## Privacidad

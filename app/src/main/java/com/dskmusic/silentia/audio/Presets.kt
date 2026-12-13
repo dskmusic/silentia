@@ -71,6 +71,45 @@ object FactoryPresets {
                 l("fw1", LayerKind.NATURE, nature = 2, volume = 0.7f),
                 l("fw2", LayerKind.NATURE, nature = 3, volume = 0.25f),
             ), master = 0.6f),
+            Preset("factory-deep-sleep", "deep_sleep", layers = listOf(
+                l("fds1", LayerKind.NOISE, color = 2, volume = 0.5f, lowHz = 900f),
+                l("fds2", LayerKind.DRONE, freq = 55f, volume = 0.3f),
+                l("fds3", LayerKind.NATURE, nature = 2, volume = 0.22f),
+            ), eq = listOf(2f, 0f, -1f, -3f, -5f), master = 0.5f),
+            Preset("factory-night-rain", "night_rain", layers = listOf(
+                l("fnr1", LayerKind.NATURE, nature = 0, volume = 0.55f),
+                l("fnr2", LayerKind.NOISE, color = 1, volume = 0.35f, lowHz = 2000f),
+            ), eq = listOf(0f, 0f, -1f, -2f, -4f), master = 0.5f),
+            Preset("factory-sea-wind", "sea_wind", layers = listOf(
+                l("fsw1", LayerKind.NATURE, nature = 2, volume = 0.6f),
+                l("fsw2", LayerKind.NATURE, nature = 3, volume = 0.45f),
+            ), master = 0.55f),
+            Preset("factory-forest", "forest", layers = listOf(
+                l("ffo1", LayerKind.NATURE, nature = 4, volume = 0.6f),
+                l("ffo2", LayerKind.NATURE, nature = 6, volume = 0.15f),
+                l("ffo3", LayerKind.NOISE, color = 1, volume = 0.22f),
+            ), master = 0.55f),
+            Preset("factory-fireplace", "fireplace", layers = listOf(
+                l("ffi1", LayerKind.NATURE, nature = 5, volume = 0.7f),
+                l("ffi2", LayerKind.NOISE, color = 2, volume = 0.3f, lowHz = 800f),
+            ), master = 0.55f),
+            Preset("factory-far-storm", "far_storm", layers = listOf(
+                l("ffs1", LayerKind.NATURE, nature = 1, volume = 0.6f),
+                l("ffs2", LayerKind.NATURE, nature = 0, volume = 0.35f),
+            ), master = 0.55f),
+            Preset("factory-zen-garden", "zen_garden", layers = listOf(
+                l("fzg1", LayerKind.ZEN, freq = 261.63f, volume = 0.5f),
+                l("fzg2", LayerKind.NATURE, nature = 4, volume = 0.28f),
+            ), master = 0.55f),
+            Preset("factory-binaural-alpha", "binaural_alpha", layers = listOf(
+                l("fba1", LayerKind.BINAURAL, freq = 200f, freq2 = 10f, volume = 0.5f),
+                l("fba2", LayerKind.NOISE, color = 1, volume = 0.3f),
+            ), master = 0.55f),
+            Preset("factory-mask-office", "mask_office", layers = listOf(
+                l("fmo1", LayerKind.NOISE, color = 1, volume = 0.5f),
+                l("fmo2", LayerKind.NOTCH, freq = f, width = 250f, volume = 0.45f),
+                l("fmo3", LayerKind.NOISE, color = 2, volume = 0.25f, lowHz = 1000f),
+            ), eq = listOf(0f, 0f, 1f, 1f, 2f), master = 0.6f),
         )
     }
 }
