@@ -1,0 +1,20 @@
+Silentia by DSK
+Copyright 2026 DSK
+Este producto incluye software desarrollado por DSK.
+Web del autor: https://www.dskmusic.com/dsk_dev_redirect.php
+Si redistribuyes Silentia o una obra derivada (el código, una aplicación compilada o un fork), debes conservar este
+archivo NOTICE y mencionar al autor original ("Silentia by DSK") con un enlace a la web de arriba, por ejemplo en la
+documentación, en la pantalla "Acerca de" o en Ajustes de tu aplicación (según el apartado 4(d) de la Licencia
+Apache 2.0).
+If you redistribute Silentia or a derivative work (source code, compiled app or fork), you must keep this NOTICE
+file and credit the original author ("Silentia by DSK") with a link to the website above, for example in the
+documentation, in an "About" screen or in your app's Settings (per section 4(d) of the Apache License 2.0).
+
+Libraries: AndroidX, Jetpack Compose, Kotlin coroutines and Kotlin stdlib (Apache 2.0).
+
+Sounds: every sound in Silentia is synthesized procedurally in real time by the app itself.
+There are no audio samples, recordings or third-party sound files in the app or in this repository.
+
+Icons: the launcher and store icons (wave mark) were created for Silentia by DSK and are
+delivered in playstore/graphics/source-icons/ (note: that folder travels with the
+project folder, but it is excluded from git together with playstore/).

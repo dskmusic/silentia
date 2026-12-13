@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Silentia by DSK</string>
+    <string name="tagline">Calma tu acúfeno con sonido generado en tu dispositivo, 100%% sin conexión.</string>
+    <string name="made_with">Made with ❤️ by</string>
+
+    <!-- Generic -->
+    <string name="back">Atrás</string>
+    <string name="ok">Aceptar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="close">Cerrar</string>
+    <string name="delete">Eliminar</string>
+    <string name="save">Guardar</string>
+    <string name="share">Compartir</string>
+    <string name="skip">Omitir</string>
+    <string name="next">Siguiente</string>
+    <string name="start">Empezar</string>
+    <string name="play">Reproducir</string>
+    <string name="pause">Pausar</string>
+    <string name="stop">Parar</string>
+    <string name="add">Añadir</string>
+    <string name="edit">Editar</string>
+    <string name="rename">Renombrar</string>
+    <string name="search">Buscar</string>
+    <string name="pick_color">Elige un color</string>
+    <string name="recent">Recientes</string>
+    <string name="custom">Personalizado</string>
+    <string name="saved_ok">Guardado: %1$s</string>
+    <string name="err_generic">Algo ha fallado. Inténtalo de nuevo.</string>
+    <string name="err_space">No hay espacio libre suficiente.</string>
+
+    <!-- Settings (shared names) -->
+    <string name="settings">Ajustes</string>
+    <string name="help">Ayuda</string>
+    <string name="language">Idioma</string>
+    <string name="lang_auto">Automático</string>
+    <string name="theme">Tema</string>
+    <string name="theme_auto">Automático</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Oscuro</string>
+    <string name="theme_oled">OLED</string>
+    <string name="accent">Color de acento</string>
+    <string name="replay_tutorial">Repetir tutorial</string>
+    <string name="about">Acerca de</string>
+    <string name="privacy_note">Todo queda en tu dispositivo: sin cuenta, sin anuncios, sin analítica, sin rastreo y ni siquiera conexión a internet. Silentia no es un dispositivo médico y no cura ni trata el acúfeno.</string>
+    <string name="licenses_note">Librerías: AndroidX, Jetpack Compose y coroutines de Kotlin (Apache-2.0). Consulta NOTICE en el repositorio.</string>
+    <string name="privacy_short">100%% en el dispositivo. Nada sale de tu móvil.</string>
+    <string name="hint_scroll">Rebote de aviso al desplazar</string>
+    <string name="hint_scroll_hint">Cuando una pantalla tiene más contenido, se mueve un poco una vez al entrar para indicarlo.</string>
+
+    <!-- Safety / disclaimer -->
+    <string name="disclaimer_title">Antes de escuchar</string>
+    <string name="disclaimer_body">Silentia es una app de relajación y enmascaramiento sonoro. NO es un dispositivo médico, no diagnostica, no trata ni cura el acúfeno y no sustituye a un otorrino ni a un audiólogo. Escucha a un volumen bajo y cómodo, haz pausas y no prolongues nunca la escucha a volumen alto.</string>
+    <string name="disclaimer_short">Silentia no cura el acúfeno y no es un dispositivo médico. Mantén el volumen bajo y cómodo.</string>
+    <string name="warn_high_volume">Llevas mucho rato escuchando a volumen alto. Baja el volumen o haz una pausa: tu oído lo merece.</string>
+
+    <!-- Notifications -->
+    <string name="notif_ch_player">Reproducción</string>
+    <string name="notif_ch_reminder">Recordatorio de sesión</string>
+    <string name="notif_title">Permitir notificaciones</string>
+    <string name="notif_body">Mientras suena una sesión en segundo plano, Android muestra una notificación con controles de reproducción, pausa y parada. Sin el permiso también puedes escuchar, pero sin controles en la pantalla de bloqueo.</string>
+    <string name="notif_allow">Permitir</string>
+    <string name="notif_later">Ahora no</string>
+    <string name="notif_playing">Reproduciendo</string>
+    <string name="notif_paused">En pausa</string>
+    <string name="reminder_notif_title">Hora de tu sesión de Silentia</string>
+    <string name="reminder_notif_body">Toca Reproducir para empezar tu última mezcla.</string>
+    <string name="exit_title">¿Salir de Silentia?</string>
+    <string name="exit_body">La reproducción puede seguir en segundo plano desde la notificación.</string>
+    <string name="exit_btn">Salir</string>
+
+    <!-- Home -->
+    <string name="home_mixer">Mezclador</string>
+    <string name="home_mixer_hint">Combina sonidos y crea tu mezcla</string>
+    <string name="home_pitch">Buscar mi tono</string>
+    <string name="home_pitch_hint">Identifica la frecuencia de tu acúfeno</string>
+    <string name="home_breathe">Respiración</string>
+    <string name="home_breathe_hint">Respiración guiada para relajarte</string>
+    <string name="home_diary">Diario</string>
+    <string name="home_diary_hint">Sigue cómo te sientes, día a día</string>
+    <string name="home_export">Exportar mezcla</string>
+    <string name="home_export_hint">Renderiza tu mezcla a un archivo de audio</string>
+    <string name="home_sleep">Modo sueño</string>
+    <string name="now_playing">Sonando ahora</string>
+    <string name="nothing_playing">Ahora mismo no suena nada</string>
+    <string name="stats_sessions">%1$s sesiones</string>
+    <string name="stats_minutes">%1$s minutos escuchados</string>
+    <string name="stats_tone">Tu tono: %1$s Hz</string>
+    <string name="no_tone_set">Aún no hay tono guardado</string>
+    <string name="therapy_mask">Enmascarar mi acúfeno</string>
+    <string name="therapy_sleep">Ayudarme a dormir</string>
+    <string name="therapy_relax">Lluvia para relajarme</string>
+    <string name="sleep_hint">Toca en cualquier sitio para salir del modo sueño</string>
+
+    <!-- Mixer -->
+    <string name="mixer_title">Mezclador</string>
+    <string name="presets">Presets</string>
+    <string name="factory_presets">Presets de fábrica</string>
+    <string name="my_presets">Mis presets</string>
+    <string name="fav_title">Favoritos</string>
+    <string name="no_user_presets">Aún no hay presets guardados. Crea una mezcla que te guste y pulsa Guardar preset.</string>
+    <string name="save_preset">Guardar preset</string>
+    <string name="preset_name">Nombre del preset</string>
+    <string name="preset_saved_ok">Preset guardado</string>
+    <string name="delete_preset_body">Este preset se eliminará. No se puede deshacer.</string>
+    <string name="unfav_confirm_body">Este preset dejará de ser favorito.</string>
+    <string name="layers">Capas de sonido</string>
+    <string name="add_layer">Añadir capa</string>
+    <string name="no_layers">Aún no hay capas. Añade una para empezar tu mezcla.</string>
+    <string name="max_layers">Puedes tener hasta 8 capas a la vez.</string>
+    <string name="remove_layer_confirm_body">Esta capa se quitará de la mezcla.</string>
+    <string name="layer_volume">Volumen</string>
+    <string name="layer_pan">Pan I–D</string>
+    <string name="layer_lowpass">Paso bajo</string>
+    <string name="layer_highpass">Paso alto</string>
+    <string name="filter_off">Sin filtro</string>
+    <string name="layer_freq">Frecuencia</string>
+    <string name="layer_width">Ancho de muesca</string>
+    <string name="layer_carrier">Portadora</string>
+    <string name="layer_beat">Batido</string>
+    <string name="layer_rate">Ritmo</string>
+    <string name="layer_root">Nota raíz</string>
+    <string name="binaural_headphones">Usa auriculares: los batidos binaurales solo funcionan con canales izquierdo y derecho separados.</string>
+    <string name="kind_noise">Ruido de color</string>
+    <string name="kind_notch">Terapia de muesca</string>
+    <string name="kind_tone">Tono puro</string>
+    <string name="kind_binaural">Batido binaural</string>
+    <string name="kind_isochronic">Tono isocrónico</string>
+    <string name="kind_amnoise">Ruido modulado</string>
+    <string name="kind_nature">Naturaleza</string>
+    <string name="kind_drone">Drone / pad</string>
+    <string name="kind_zen">Tonos zen</string>
+    <string name="kind_reset">Reajuste coordinado</string>
+    <string name="noise_white">Blanco</string>
+    <string name="noise_pink">Rosa</string>
+    <string name="noise_brown">Marrón</string>
+    <string name="noise_blue">Azul</string>
+    <string name="noise_grey">Gris</string>
+    <string name="noise_green">Verde</string>
+    <string name="nature_rain">Lluvia</string>
+    <string name="nature_storm">Tormenta</string>
+    <string name="nature_waves">Olas</string>
+    <string name="nature_wind">Viento</string>
+    <string name="nature_stream">Arroyo</string>
+    <string name="nature_fire">Fuego</string>
+    <string name="nature_crickets">Grillos</string>
+    <string name="beat_delta">Delta · 2 Hz</string>
+    <string name="beat_theta">Theta · 6 Hz</string>
+    <string name="beat_alpha">Alfa · 10 Hz</string>
+    <string name="beat_beta">Beta · 18 Hz</string>
+    <string name="eq_title">Ecualizador</string>
+    <string name="eq_reset">Restablecer EQ</string>
+    <string name="master_volume">Volumen maestro</string>
+    <string name="timer_title">Temporizador de sueño</string>
+    <string name="timer_none">Sin temporizador</string>
+    <string name="timer_sleep_until">Hasta que me duerma</string>
+    <string name="timer_fadeout">Fundido al terminar</string>
+    <string name="preset_sleep">Dormir</string>
+    <string name="preset_focus">Concentración</string>
+    <string name="preset_relax">Relax</string>
+    <string name="preset_mask_day">Enmascarar acúfeno · Día</string>
+    <string name="preset_mask_night">Enmascarar acúfeno · Noche</string>
+    <string name="preset_rain">Lluvia calma</string>
+    <string name="preset_waves">Olas calmas</string>
+
+    <!-- Pitch matching -->
+    <string name="pitch_title">Buscar mi tono</string>
+    <string name="pitch_intro">Reproduce un tono y ajústalo hasta que coincida lo mejor posible con el pitido de tu acúfeno. Después guárdalo en tu perfil: el filtro de muesca y las secuencias de reajuste lo usarán.</string>
+    <string name="pitch_freq">Frecuencia</string>
+    <string name="pitch_preview_volume">Volumen de preescucha</string>
+    <string name="pitch_save">Guardar en mi perfil</string>
+    <string name="pitch_saved_ok">Tono guardado en tu perfil</string>
+    <string name="pitch_use_notch">Usar en una capa de muesca</string>
+    <string name="pitch_safety">Mantén la preescucha baja, sobre todo en frecuencias altas. Para si te resulta incómodo.</string>
+    <string name="pitch_hint">Consejo: el acúfeno se iguala mejor en una habitación silenciosa. Prueba también con un solo auricular si te ayuda a comparar, nunca a volumen alto.</string>
+    <string name="pitch_mode_adult">Adultos</string>
+    <string name="pitch_mode_kids">Niños</string>
+    <string name="kids_title">El juego del cohete</string>
+    <string name="kids_intro">Al tocar Play, el pitido del cohete sube despacio. Cuando suene como TU pitido, toca el botón grande lo más rápido que puedas.</string>
+    <string name="kids_sweep">Lanzar el cohete</string>
+    <string name="kids_stop">¡Ese es mi pitido!</string>
+    <string name="kids_lower">Más grave</string>
+    <string name="kids_higher">Más agudo</string>
+    <string name="kids_fine_hint">Usa las flechas grandes para acercarte a tu pitido.</string>
+    <string name="kids_save">Guardar mi pitido</string>
+    <string name="kids_adult_t">Solo adultos</string>
+    <string name="kids_adult_b">¿Guardar esta frecuencia en el perfil?</string>
+    <string name="kids_saved_ok">¡Pitido guardado!</string>
+    <string name="kids_volume_note">En modo niños el volumen se queda siempre bajo, a propósito.</string>
+    <string name="kids_adult_stay">Un adulto se queda cerca mientras se juega, y el pitido nunca necesita sonar fuerte.</string>
+
+    <!-- Breathing -->
+    <string name="breathe_title">Respiración</string>
+    <string name="breathe_intro">Sigue el círculo. Respirar despacio puede ayudar a tu cuerpo a calmarse antes de dormir o en un momento de tensión.</string>
+    <string name="pattern_coherent">Coherente · 5–5</string>
+    <string name="pattern_box">Caja · 4-4-4-4</string>
+    <string name="pattern_478">4 · 7 · 8</string>
+    <string name="breath_in">Inspira</string>
+    <string name="breath_hold">Mantén</string>
+    <string name="breath_out">Exhala</string>
+    <string name="breathe_sync">Sincronizar con el sonido</string>
+    <string name="breathe_sync_hint">El volumen de la mezcla sigue tu respiración con suavidad. Necesita reproducción en marcha.</string>
+    <string name="breathe_cycles">Ciclos: %1$d</string>
+
+    <!-- Diary -->
+    <string name="diary_title">Diario</string>
+    <string name="diary_intro">Valora hoy tu acúfeno. Todo queda en este dispositivo: los patrones de varios días ayudan más que cualquier puntuación suelta.</string>
+    <string name="diary_volume">Volumen percibido</string>
+    <string name="diary_annoyance">Molestia</string>
+    <string name="diary_sleep">Sueño de anoche</string>
+    <string name="diary_note">Nota (opcional)</string>
+    <string name="diary_note_hint">Estrés, ruido fuerte, café, mala noche…</string>
+    <string name="diary_add">Añadir entrada de hoy</string>
+    <string name="diary_save">Guardar entrada</string>
+    <string name="range_week">Semana</string>
+    <string name="range_month">Mes</string>
+    <string name="diary_empty">Aún no hay entradas en este periodo. La primera lleva unos segundos.</string>
+    <string name="diary_no_entries">Nada por aquí todavía: añade tu primera entrada arriba.</string>
+    <string name="diary_delete_body">Esta entrada se eliminará. No se puede deshacer.</string>
+    <string name="diary_select">Seleccionar</string>
+    <string name="diary_delete_selected">Borrar seleccionados</string>
+    <string name="diary_export_csv">Exportar CSV</string>
+    <string name="diary_share_csv">Compartir CSV</string>
+    <string name="diary_averages">Medias de este periodo</string>
+    <string name="diary_entries_count">%1$d entradas</string>
+
+    <!-- Export -->
+    <string name="export_title">Exportar mezcla</string>
+    <string name="export_intro">Renderiza la mezcla actual sin conexión a un archivo de audio. Los archivos largos tardan y ocupan espacio: la estimación de abajo te ayuda a elegir.</string>
+    <string name="export_file_name">Nombre del archivo</string>
+    <string name="export_format">Formato</string>
+    <string name="format_wav_hint">WAV · sin pérdida, archivos grandes (hasta 60 minutos aquí)</string>
+    <string name="format_m4a_hint">M4A · AAC comprimido, archivos pequeños</string>
+    <string name="export_formats_note">MP3 y OGG necesitan un codificador nativo que no está disponible de forma fiable sin conexión; WAV es el máster sin pérdida y M4A (AAC) suena en todas partes. Convierte el WAV en otro sitio si necesitas MP3.</string>
+    <string name="export_duration">Duración</string>
+    <string name="export_bitrate">Bitrate</string>
+    <string name="export_fadein">Fundido de entrada</string>
+    <string name="export_fadeout">Fundido de salida</string>
+    <string name="exp_loop">Bucle perfecto</string>
+    <string name="exp_loop_hint">Cruza el final con el principio para que el archivo se repita sin cortes. Los fundidos se ignoran mientras esté activado.</string>
+    <string name="exp_estimate">Tamaño estimado: %1$s</string>
+    <string name="exp_wav_cap">WAV se limita aquí a 60 minutos (unos 380 MB). Elige M4A para archivos más largos.</string>
+    <string name="render_btn">Renderizar audio</string>
+    <string name="rendering">Renderizando… %1$d%%</string>
+    <string name="cancel_render">Cancelar</string>
+    <string name="render_cancelled">Renderizado cancelado</string>
+    <string name="render_done">Tu mezcla está lista</string>
+    <string name="render_failed">El renderizado ha fallado. Prueba una duración menor o revisa el espacio libre.</string>
+    <string name="minutes_short">%1$d min</string>
+    <string name="hours_short">%1$s h</string>
+
+    <!-- Calibration -->
+    <string name="calib_title">Calibración de volumen</string>
+    <string name="calib_intro">Una comprobación guiada y breve para que el limitador de seguridad nunca deje pasar un sonido más fuerte de lo que te resulta cómodo. Reproduce el sonido, sube el nivel hasta oírlo bien pero agradable y pon tu techo un poco por debajo.</string>
+    <string name="calib_level">Tu techo cómodo</string>
+    <string name="calib_play">Reproducir sonido de prueba</string>
+    <string name="calib_current">Techo de seguridad: %1$d%%</string>
+    <string name="calib_save">Guardar calibración</string>
+    <string name="calib_saved_ok">Calibración guardada</string>
+    <string name="calib_warning">Si un sonido duele, suena áspero o dispara tu acúfeno, bájalo enseguida. El limitador protege el nivel máximo, pero solo tú sabes qué es cómodo.</string>
+
+    <!-- Settings sections -->
+    <string name="sec_safety">Seguridad auditiva</string>
+    <string name="sec_playback">Reproducción</string>
+    <string name="fadein_label">Fundido de entrada al empezar</string>
+    <string name="fadein_hint">La reproducción siempre empieza suave y sube durante este tiempo. Entre 1 y 5 segundos.</string>
+    <string name="reminder_label">Recordatorio diario de sesión</string>
+    <string name="reminder_hint">Una notificación diaria suave a la hora que elijas. Nada se envía a ningún sitio.</string>
+    <string name="reminder_time">Hora: %1$s</string>
+    <string name="export_defaults">Exportación por defecto</string>
+
+    <!-- Backup -->
+    <string name="backup_title">Copia de seguridad</string>
+    <string name="backup_hint">Un único archivo .silentia con tus presets, diario y ajustes. NO va cifrado: cualquiera con el archivo puede leerlo. Guárdalo en un sitio seguro.</string>
+    <string name="backup_export">Exportar copia</string>
+    <string name="backup_import">Importar copia</string>
+    <string name="backup_working">Trabajando…</string>
+    <string name="backup_done">Copia exportada</string>
+    <string name="backup_failed">La copia ha fallado</string>
+    <string name="backup_bad">Ese archivo no es una copia de Silentia.</string>
+    <string name="backup_import_body">Al importar se añade lo nuevo y se conserva lo que ya tienes. Las entradas con el mismo ID nunca se sobrescriben.</string>
+    <string name="backup_with_settings">Restaurar también los ajustes (la app se reiniciará)</string>
+    <string name="backup_imported">Importado: %1$d nuevos, %2$d ya estaban</string>
+    <string name="backup_restart">Ajustes restaurados: la app se reiniciará para aplicarlos.</string>
+
+    <!-- Tutorial -->
+    <string name="tut1_t">Bienvenido a Silentia</string>
+    <string name="tut1_b">Silentia genera sonidos calmantes en tu dispositivo para que el acúfeno se note menos y puedas relajarte y dormir. No es un dispositivo médico y no cura el acúfeno: para diagnóstico y tratamiento, acude a un otorrino o audiólogo.</string>
+    <string name="tut2_t">Crea tu mezcla</string>
+    <string name="tut2_b">Combina hasta 8 sonidos: ruido de color, naturaleza, drones, batidos binaurales o una muesca en la frecuencia de tu acúfeno. Ajusta cada capa con volumen, pan y filtros, y pule el conjunto con el ecualizador.</string>
+    <string name="tut3_t">Escucha con seguridad</string>
+    <string name="tut3_b">La reproducción siempre entra con fundido, un limitador pone techo al nivel máximo tras una breve calibración y el temporizador de sueño apaga el sonido con suavidad. Mantén el volumen bajo y haz pausas.</string>
+    <string name="tut4_t">Sigue tu evolución, en privado</string>
+    <string name="tut4_b">Anota volumen percibido, molestia y sueño en el diario para detectar patrones. Todo —sonidos, diario y ajustes— queda 100%% sin conexión en tu dispositivo.</string>
+
+    <!-- Help -->
+    <string name="help_intro">Toca una tarjeta para desplegarla. Empieza por la primera: qué es el acúfeno y qué puede (y qué no puede) hacer esta app por ti.</string>
+    <string name="help_footer">Con calma: sesiones diarias pequeñas ganan a una sesión heroica y fuerte. Si algo te molesta, baja el volumen o para.</string>
+    <string name="help_tinnitus_t">Qué es el acúfeno (tinnitus) y cómo puede ayudarte Silentia</string>
+    <string name="help_tinnitus_b">El acúfeno o tinnitus es oír pitidos, zumbidos, siseos o silbidos cuando ningún sonido externo los está produciendo. Puede aparecer y desaparecer o ser constante, y afecta a cada persona de forma distinta: para algunos es un fondo apenas perceptible; para otros interfiere con el sueño, la concentración y el ánimo. Las causas varían —la exposición al ruido fuerte, los cambios de audición propios de la edad, la cera en el oído, algunos medicamentos, el estrés y el mal sueño pueden influir— y solo un profesional puede valorar tu caso.\n\nSilentia no es un dispositivo médico y no cura ni trata el acúfeno. Lo que sí puede hacer es que el silencio se note menos vacío: un fondo sonoro suave (lluvia, ruido rosa, olas) reduce el contraste entre el acúfeno y la habitación, algo que a muchas personas les facilita relajarse o dormirse, y puede enmascarar el sonido con suavidad cuando necesitas silencio para trabajar o descansar. El buscador de tono, el filtro de muesca y las secuencias de reajuste coordinado son herramientas de exploración construidas alrededor de la frecuencia de tu perfil; no prometen ningún resultado. El diario te ayuda a detectar patrones (sueño, estrés, sitios ruidosos) y te da notas claras para llevar a tu otorrino o audiólogo.\n\nAcude pronto a un profesional si el acúfeno suena solo en un oído, pulsa con tu corazón, viene con pérdida de audición, vértigo o dolor de oído, o si te causa una gran angustia. Si tu ánimo se resiente, busca apoyo también. Y escucha siempre a un volumen bajo y cómodo.</string>
+    <string name="help_mixer_t">El mezclador y sus capas</string>
+    <string name="help_mixer_b">Combina hasta 8 capas simultáneas: ruido de color (blanco, rosa, marrón, azul, gris, verde), sonidos de naturaleza sintetizados en directo (lluvia, tormenta, olas, viento, arroyo, fuego, grillos), drones y pads y tonos zen. Cada capa tiene su propio volumen, pan y filtros de paso bajo y paso alto. Guarda las mezclas que te gusten como presets, marca tus favoritos con la estrella y úsalos con un toque.</string>
+    <string name="help_pitch_t">Buscar mi tono, muesca y reajuste</string>
+    <string name="help_pitch_b">Si consigues igualar aproximadamente el tono de tu acúfeno con el buscador (100 Hz a 16 kHz, con ajuste fino), guárdalo en tu perfil. La capa de muesca elimina entonces una banda estrecha alrededor de esa frecuencia del ruido rosa: el sonido que rodea a tu acúfeno se queda y justo ese tono se excava. Las secuencias de reajuste coordinado reproducen tonos cortos y aleatorios alrededor de la misma frecuencia. Son herramientas de comodidad: la evidencia varía según la persona y no prometen nada.</string>
+    <string name="help_binaural_t">Tonos binaurales e isocrónicos</string>
+    <string name="help_binaural_b">Los batidos binaurales (delta 2 Hz, theta 6 Hz, alfa 10 Hz, beta 18 Hz) necesitan auriculares: cada oído recibe un tono algo distinto y tu cerebro percibe la diferencia como un pulso lento. Los tonos isocrónicos pulsan un solo tono al aire, así que también funcionan por el altavoz. Se usan para relajación o concentración; sus efectos son subjetivos.</string>
+    <string name="help_timer_t">Temporizador, segundo plano y modo sueño</string>
+    <string name="help_timer_b">La reproducción sigue con la pantalla apagada, con controles en la notificación y en la pantalla de bloqueo. El temporizador cuenta atrás y termina con un fundido suave; la opción «Hasta que me duerma» baja el volumen poco a poco durante 45 minutos y después para. El modo sueño deja la pantalla al mínimo. También puedes activar un recordatorio diario.</string>
+    <string name="help_backup_t">Copia de seguridad</string>
+    <string name="help_backup_b">Exporta un único archivo .silentia con tus presets, tu diario y, si quieres, tus ajustes, e impórtalo en otro móvil. Al importar se añaden las entradas nuevas y nunca se sobrescriben las existentes. El archivo es un ZIP sin cifrar: trátalo como un documento con tus notas de salud.</string>
+    <string name="help_breathe_t">Guía de respiración</string>
+    <string name="help_breathe_b">Tres patrones: coherente (5 s al inspirar, 5 s al exhalar), caja (4-4-4-4) y 4-7-8. Sigue el círculo y deja que la app lleve la cuenta. Con «Sincronizar con el sonido» activado, el volumen de la mezcla sigue tu respiración mientras suena algo.</string>
+    <string name="help_diary_t">Diario y evolución</string>
+    <string name="help_diary_b">Anota de 0 a 10 el volumen percibido, la molestia y la calidad del sueño, más una nota breve. Las gráficas semanal y mensual muestran medias para que las tendencias se vean mejor que los picos de un día. Exporta todo a CSV cuando quieras: nunca sale del dispositivo si no lo compartes tú.</string>
+    <string name="help_export_t">Exportar tu mezcla</string>
+    <string name="help_export_b">Renderiza la mezcla actual sin conexión a WAV (sin pérdida) o M4A/AAC (comprimido), de 1 minuto a 8 horas, con fundidos opcionales o bucle perfecto. El WAV se limita aquí a 60 minutos por su tamaño. No se ofrecen MP3/OGG porque no hay un codificador sin conexión fiable; el archivo WAV puede convertirse en cualquier sitio.</string>
+    <string name="help_safety_t">Seguridad de volumen</string>
+    <string name="help_safety_b">Tres capas de protección: la reproducción siempre entra con un fundido lento, un limitador suave pone techo a los picos en el nivel que fijes al calibrar (Ajustes → Calibración de volumen) y, si escuchas fuerte durante mucho rato, la app te avisa. Mantén los sonidos a un nivel bajo y cómodo, evita dormirte con volumen alto y haz pausas para tus oídos. Nunca debería sonar un golpe fuerte de repente: si ocurre, para la reproducción.</string>
+    <string name="help_privacy_t">Privacidad</string>
+    <string name="help_privacy_b">Silentia no tiene permiso de internet. Los sonidos se sintetizan en el dispositivo, el diario y los ajustes viven en el almacenamiento privado de la app y nada se sube, rastrea ni comparte salvo que tú exportes una mezcla, un CSV o una copia. Sin anuncios, sin analítica, sin cuentas.</string>
+</resources>

@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Silentia by DSK</string>
+    <string name="tagline">Calm your tinnitus with sound generated on your device — 100%% offline.</string>
+    <string name="made_with">Made with ❤️ by</string>
+
+    <!-- Generic -->
+    <string name="back">Back</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="close">Close</string>
+    <string name="delete">Delete</string>
+    <string name="save">Save</string>
+    <string name="share">Share</string>
+    <string name="skip">Skip</string>
+    <string name="next">Next</string>
+    <string name="start">Start</string>
+    <string name="play">Play</string>
+    <string name="pause">Pause</string>
+    <string name="stop">Stop</string>
+    <string name="add">Add</string>
+    <string name="edit">Edit</string>
+    <string name="rename">Rename</string>
+    <string name="search">Search</string>
+    <string name="pick_color">Pick a color</string>
+    <string name="recent">Recent</string>
+    <string name="custom">Custom</string>
+    <string name="saved_ok">Saved: %1$s</string>
+    <string name="err_generic">Something went wrong. Please try again.</string>
+    <string name="err_space">Not enough free storage space.</string>
+
+    <!-- Settings (shared names) -->
+    <string name="settings">Settings</string>
+    <string name="help">Help</string>
+    <string name="language">Language</string>
+    <string name="lang_auto">Automatic</string>
+    <string name="theme">Theme</string>
+    <string name="theme_auto">Automatic</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_oled">OLED</string>
+    <string name="accent">Accent color</string>
+    <string name="replay_tutorial">Replay tutorial</string>
+    <string name="about">About</string>
+    <string name="privacy_note">Everything stays on your device: no account, no ads, no analytics, no tracking and not even an internet connection. Silentia is not a medical device and does not cure or treat tinnitus.</string>
+    <string name="licenses_note">Libraries: AndroidX, Jetpack Compose and Kotlin coroutines (Apache-2.0). See NOTICE in the repository.</string>
+    <string name="privacy_short">100%% on-device. Nothing leaves your phone.</string>
+    <string name="hint_scroll">Scroll hint bounce</string>
+    <string name="hint_scroll_hint">When a screen has more content, it nudges once on entry to show it.</string>
+
+    <!-- Safety / disclaimer -->
+    <string name="disclaimer_title">Before you listen</string>
+    <string name="disclaimer_body">Silentia is a relaxation and sound-masking app. It is NOT a medical device, does not diagnose, treat or cure tinnitus, and does not replace an ENT doctor or audiologist. Listen at a comfortable low volume, take breaks, and never use high volume for long periods.</string>
+    <string name="disclaimer_short">Silentia does not cure tinnitus and is not a medical device. Keep the volume low and comfortable.</string>
+    <string name="warn_high_volume">You have been listening at a high volume for a long time. Lower the volume or take a break — your hearing is worth it.</string>
+
+    <!-- Notifications -->
+    <string name="notif_ch_player">Playback</string>
+    <string name="notif_ch_reminder">Session reminder</string>
+    <string name="notif_title">Allow notifications</string>
+    <string name="notif_body">While a session plays in the background, Android shows a notification with play, pause and stop controls. Without permission you can still listen, but without the lock-screen controls.</string>
+    <string name="notif_allow">Allow</string>
+    <string name="notif_later">Not now</string>
+    <string name="notif_playing">Playing</string>
+    <string name="notif_paused">Paused</string>
+    <string name="reminder_notif_title">Time for your Silentia session</string>
+    <string name="reminder_notif_body">Tap Play to start your last mix.</string>
+    <string name="exit_title">Leave Silentia?</string>
+    <string name="exit_body">Playback can keep going in the background from the notification.</string>
+    <string name="exit_btn">Leave</string>
+
+    <!-- Home -->
+    <string name="home_mixer">Mixer</string>
+    <string name="home_mixer_hint">Layer sounds and build your mix</string>
+    <string name="home_pitch">Find my tone</string>
+    <string name="home_pitch_hint">Identify your tinnitus frequency</string>
+    <string name="home_breathe">Breathing</string>
+    <string name="home_breathe_hint">Guided breathing to unwind</string>
+    <string name="home_diary">Diary</string>
+    <string name="home_diary_hint">Track how you feel, day by day</string>
+    <string name="home_export">Export mix</string>
+    <string name="home_export_hint">Render your mix to an audio file</string>
+    <string name="home_sleep">Sleep mode</string>
+    <string name="now_playing">Now playing</string>
+    <string name="nothing_playing">Nothing is playing right now</string>
+    <string name="stats_sessions">%1$s sessions</string>
+    <string name="stats_minutes">%1$s minutes listened</string>
+    <string name="stats_tone">Your tone: %1$s Hz</string>
+    <string name="no_tone_set">No tone saved yet</string>
+    <string name="therapy_mask">Mask my tinnitus</string>
+    <string name="therapy_sleep">Help me sleep</string>
+    <string name="therapy_relax">Rain to relax</string>
+    <string name="sleep_hint">Tap anywhere to exit sleep mode</string>
+
+    <!-- Mixer -->
+    <string name="mixer_title">Mixer</string>
+    <string name="presets">Presets</string>
+    <string name="factory_presets">Factory presets</string>
+    <string name="my_presets">My presets</string>
+    <string name="fav_title">Favorites</string>
+    <string name="no_user_presets">No saved presets yet. Build a mix you like and tap Save preset.</string>
+    <string name="save_preset">Save preset</string>
+    <string name="preset_name">Preset name</string>
+    <string name="preset_saved_ok">Preset saved</string>
+    <string name="delete_preset_body">This preset will be deleted. This cannot be undone.</string>
+    <string name="unfav_confirm_body">This preset will be removed from favorites.</string>
+    <string name="layers">Sound layers</string>
+    <string name="add_layer">Add layer</string>
+    <string name="no_layers">No layers yet. Add one to start building your mix.</string>
+    <string name="max_layers">You can have up to 8 layers at once.</string>
+    <string name="remove_layer_confirm_body">This layer will be removed from the mix.</string>
+    <string name="layer_volume">Volume</string>
+    <string name="layer_pan">Pan L–R</string>
+    <string name="layer_lowpass">Low-pass</string>
+    <string name="layer_highpass">High-pass</string>
+    <string name="filter_off">Off</string>
+    <string name="layer_freq">Frequency</string>
+    <string name="layer_width">Notch width</string>
+    <string name="layer_carrier">Carrier</string>
+    <string name="layer_beat">Beat</string>
+    <string name="layer_rate">Rate</string>
+    <string name="layer_root">Root note</string>
+    <string name="binaural_headphones">Use headphones — binaural beats only work with separate left and right channels.</string>
+    <string name="kind_noise">Colored noise</string>
+    <string name="kind_notch">Notch therapy</string>
+    <string name="kind_tone">Pure tone</string>
+    <string name="kind_binaural">Binaural beat</string>
+    <string name="kind_isochronic">Isochronic tone</string>
+    <string name="kind_amnoise">Modulated noise</string>
+    <string name="kind_nature">Nature</string>
+    <string name="kind_drone">Drone / pad</string>
+    <string name="kind_zen">Zen tones</string>
+    <string name="kind_reset">Coordinated reset</string>
+    <string name="noise_white">White</string>
+    <string name="noise_pink">Pink</string>
+    <string name="noise_brown">Brown</string>
+    <string name="noise_blue">Blue</string>
+    <string name="noise_grey">Grey</string>
+    <string name="noise_green">Green</string>
+    <string name="nature_rain">Rain</string>
+    <string name="nature_storm">Storm</string>
+    <string name="nature_waves">Waves</string>
+    <string name="nature_wind">Wind</string>
+    <string name="nature_stream">Stream</string>
+    <string name="nature_fire">Fire</string>
+    <string name="nature_crickets">Crickets</string>
+    <string name="beat_delta">Delta · 2 Hz</string>
+    <string name="beat_theta">Theta · 6 Hz</string>
+    <string name="beat_alpha">Alpha · 10 Hz</string>
+    <string name="beat_beta">Beta · 18 Hz</string>
+    <string name="eq_title">Equalizer</string>
+    <string name="eq_reset">Reset EQ</string>
+    <string name="master_volume">Master volume</string>
+    <string name="timer_title">Sleep timer</string>
+    <string name="timer_none">No timer</string>
+    <string name="timer_sleep_until">Until I fall asleep</string>
+    <string name="timer_fadeout">Fade-out at the end</string>
+    <string name="preset_sleep">Sleep</string>
+    <string name="preset_focus">Focus</string>
+    <string name="preset_relax">Relax</string>
+    <string name="preset_mask_day">Mask tinnitus · Day</string>
+    <string name="preset_mask_night">Mask tinnitus · Night</string>
+    <string name="preset_rain">Calm rain</string>
+    <string name="preset_waves">Calm waves</string>
+
+    <!-- Pitch matching -->
+    <string name="pitch_title">Find my tone</string>
+    <string name="pitch_intro">Play a tone and adjust it until it matches the pitch of your tinnitus as closely as possible. Then save it to your profile: the notch filter and reset sequences will use it.</string>
+    <string name="pitch_freq">Frequency</string>
+    <string name="pitch_preview_volume">Preview volume</string>
+    <string name="pitch_save">Save to my profile</string>
+    <string name="pitch_saved_ok">Tone saved to your profile</string>
+    <string name="pitch_use_notch">Use in a notch layer</string>
+    <string name="pitch_safety">Keep the preview volume low, especially at high frequencies. Stop if it feels uncomfortable.</string>
+    <string name="pitch_hint">Tip: tinnitus is often easier to match in a quiet room. Try once with one earphone only if that helps you compare — never at high volume.</string>
+    <string name="pitch_mode_adult">Adults</string>
+    <string name="pitch_mode_kids">Kids</string>
+    <string name="kids_title">The rocket game</string>
+    <string name="kids_intro">When you tap Play, the rocket beep slowly climbs. When it sounds like YOUR beep, tap the big button as fast as you can!</string>
+    <string name="kids_sweep">Launch the rocket</string>
+    <string name="kids_stop">That is my beep!</string>
+    <string name="kids_lower">Lower</string>
+    <string name="kids_higher">Higher</string>
+    <string name="kids_fine_hint">Use the big arrows to get closer to your beep.</string>
+    <string name="kids_save">Save my beep</string>
+    <string name="kids_adult_t">Grown-ups only</string>
+    <string name="kids_adult_b">Save this frequency to the profile?</string>
+    <string name="kids_saved_ok">Beep saved!</string>
+    <string name="kids_volume_note">In kids mode the volume always stays low, on purpose.</string>
+    <string name="kids_adult_stay">A grown-up stays nearby while playing, and the beep never needs to be loud.</string>
+
+    <!-- Breathing -->
+    <string name="breathe_title">Breathing</string>
+    <string name="breathe_intro">Follow the circle. Slow breathing can help your body settle before sleep or a stressful moment.</string>
+    <string name="pattern_coherent">Coherent · 5–5</string>
+    <string name="pattern_box">Box · 4-4-4-4</string>
+    <string name="pattern_478">4 · 7 · 8</string>
+    <string name="breath_in">Breathe in</string>
+    <string name="breath_hold">Hold</string>
+    <string name="breath_out">Breathe out</string>
+    <string name="breathe_sync">Sync with the sound</string>
+    <string name="breathe_sync_hint">The mix volume smoothly follows your breathing. Needs playback running.</string>
+    <string name="breathe_cycles">Cycles: %1$d</string>
+
+    <!-- Diary -->
+    <string name="diary_title">Diary</string>
+    <string name="diary_intro">Rate your tinnitus today. Everything stays on this device — patterns over days help more than any single score.</string>
+    <string name="diary_volume">Perceived volume</string>
+    <string name="diary_annoyance">Annoyance</string>
+    <string name="diary_sleep">Last night sleep</string>
+    <string name="diary_note">Note (optional)</string>
+    <string name="diary_note_hint">Stress, noise exposure, coffee, a bad night…</string>
+    <string name="diary_add">Add today entry</string>
+    <string name="diary_save">Save entry</string>
+    <string name="range_week">Week</string>
+    <string name="range_month">Month</string>
+    <string name="diary_empty">No entries in this period yet. Your first entry takes a few seconds.</string>
+    <string name="diary_no_entries">Nothing here yet — add your first entry above.</string>
+    <string name="diary_delete_body">This entry will be deleted. This cannot be undone.</string>
+    <string name="diary_select">Select</string>
+    <string name="diary_delete_selected">Delete selected</string>
+    <string name="diary_export_csv">Export CSV</string>
+    <string name="diary_share_csv">Share CSV</string>
+    <string name="diary_averages">Averages in this period</string>
+    <string name="diary_entries_count">%1$d entries</string>
+
+    <!-- Export -->
+    <string name="export_title">Export mix</string>
+    <string name="export_intro">Render the current mix offline to an audio file. Long files are slow and take space — the estimate below helps you choose.</string>
+    <string name="export_file_name">File name</string>
+    <string name="export_format">Format</string>
+    <string name="format_wav_hint">WAV · lossless, large files (up to 60 minutes here)</string>
+    <string name="format_m4a_hint">M4A · AAC compressed, small files</string>
+    <string name="export_formats_note">MP3 and OGG need a native encoder that is not reliably available offline; WAV is the lossless master and M4A (AAC) plays everywhere. Convert the WAV elsewhere if you need MP3.</string>
+    <string name="export_duration">Duration</string>
+    <string name="export_bitrate">Bitrate</string>
+    <string name="export_fadein">Fade in</string>
+    <string name="export_fadeout">Fade out</string>
+    <string name="exp_loop">Perfect loop</string>
+    <string name="exp_loop_hint">Crossfades the end into the beginning so the file loops seamlessly. Fades are ignored while it is on.</string>
+    <string name="exp_estimate">Estimated size: %1$s</string>
+    <string name="exp_wav_cap">WAV is limited to 60 minutes here (about 380 MB). Choose M4A for longer files.</string>
+    <string name="render_btn">Render audio</string>
+    <string name="rendering">Rendering… %1$d%%</string>
+    <string name="cancel_render">Cancel</string>
+    <string name="render_cancelled">Rendering cancelled</string>
+    <string name="render_done">Your mix is ready</string>
+    <string name="render_failed">Rendering failed. Try a shorter duration or check the free space.</string>
+    <string name="minutes_short">%1$d min</string>
+    <string name="hours_short">%1$s h</string>
+
+    <!-- Calibration -->
+    <string name="calib_title">Volume calibration</string>
+    <string name="calib_intro">A short guided check so the safety limiter never lets sound louder than what feels comfortable for you. Play the sound, raise the level until it is clearly audible but still pleasant, then set your ceiling a little below that.</string>
+    <string name="calib_level">Your comfortable ceiling</string>
+    <string name="calib_play">Play test sound</string>
+    <string name="calib_current">Safety ceiling: %1$d%%</string>
+    <string name="calib_save">Save calibration</string>
+    <string name="calib_saved_ok">Calibration saved</string>
+    <string name="calib_warning">If a sound hurts, feels harsh or makes your tinnitus spike, lower it right away. The limiter protects the maximum level, but only you can set what is comfortable.</string>
+
+    <!-- Settings sections -->
+    <string name="sec_safety">Safety and hearing</string>
+    <string name="sec_playback">Playback</string>
+    <string name="fadein_label">Fade-in on start</string>
+    <string name="fadein_hint">Playback always starts softly and rises over this time. Between 1 and 5 seconds.</string>
+    <string name="reminder_label">Daily session reminder</string>
+    <string name="reminder_hint">A gentle daily notification at your chosen time. Nothing is sent anywhere.</string>
+    <string name="reminder_time">Time: %1$s</string>
+    <string name="export_defaults">Export defaults</string>
+
+    <!-- Backup -->
+    <string name="backup_title">Backup</string>
+    <string name="backup_hint">One .silentia file with your presets, diary and settings. It is NOT encrypted: anyone with the file can read it. Keep it somewhere safe.</string>
+    <string name="backup_export">Export backup</string>
+    <string name="backup_import">Import backup</string>
+    <string name="backup_working">Working…</string>
+    <string name="backup_done">Backup exported</string>
+    <string name="backup_failed">Backup failed</string>
+    <string name="backup_bad">That file is not a Silentia backup.</string>
+    <string name="backup_import_body">Importing adds what is new and keeps what you already have. Entries with the same ID are never overwritten.</string>
+    <string name="backup_with_settings">Also restore settings (the app will restart)</string>
+    <string name="backup_imported">Imported: %1$d new, %2$d already present</string>
+    <string name="backup_restart">Settings restored: the app will restart to apply them.</string>
+
+    <!-- Tutorial -->
+    <string name="tut1_t">Welcome to Silentia</string>
+    <string name="tut1_b">Silentia generates calming sounds on your device to make tinnitus less prominent and help you relax and sleep. It is not a medical device and does not cure tinnitus — for diagnosis and treatment, see an ENT doctor or audiologist.</string>
+    <string name="tut2_t">Build your mix</string>
+    <string name="tut2_b">Layer up to 8 sounds: colored noise, nature, drones, binaural beats or a notch at your tinnitus frequency. Shape each layer with volume, pan and filters, then polish everything with the equalizer.</string>
+    <string name="tut3_t">Listen safely</string>
+    <string name="tut3_b">Playback always fades in, a limiter caps the maximum level after a short calibration, and the sleep timer fades out gently. Keep the volume low and take breaks.</string>
+    <string name="tut4_t">Track and keep private</string>
+    <string name="tut4_b">Log perceived volume, annoyance and sleep in the diary to spot patterns. Everything — sounds, diary and settings — stays 100%% offline on your device.</string>
+
+    <!-- Help -->
+    <string name="help_intro">Tap a card to expand it. Start with the first one: what tinnitus is and what this app can (and cannot) do for you.</string>
+    <string name="help_footer">Take it calmly: small daily sessions beat one heroic loud one. If anything bothers you, lower the volume or stop.</string>
+    <string name="help_tinnitus_t">What is tinnitus — and how Silentia can help</string>
+    <string name="help_tinnitus_b">Tinnitus is hearing ringing, buzzing, hissing or whistling when no external sound is producing it. It may come and go or be constant, and it affects people very differently: for some it is a faint background sound, for others it interferes with sleep, concentration and mood. Causes vary — loud noise exposure, age-related hearing changes, earwax, some medicines, stress and poor sleep can all contribute — and only a professional can assess your case.\n\nSilentia is not a medical device and does not cure or treat tinnitus. What it can do is make the silence less empty: a soft sound background (rain, pink noise, waves) reduces the contrast between the tinnitus and the room, which many people find easier to relax or fall asleep with, and it can gently mask the sound when you need quiet for work or rest. The tone finder, notch filter and coordinated-reset sequences are exploration tools built around your own profile frequency; they make no promise of results. The diary helps you spot patterns (sleep, stress, loud places) and gives you clear notes to take to your ENT doctor or audiologist.\n\nSee a professional promptly if the tinnitus is only in one ear, pulsates with your heartbeat, comes with hearing loss, dizziness or ear pain, or causes you great distress. If your mood suffers, seek support too. And always listen at a comfortable, low volume.</string>
+    <string name="help_mixer_t">The mixer and its layers</string>
+    <string name="help_mixer_b">Combine up to 8 simultaneous layers: colored noise (white, pink, brown, blue, grey, green), nature sounds synthesized live (rain, storm, waves, wind, stream, fire, crickets), drones and pads, and zen tones. Each layer has its own volume, pan and low/high-pass filters. Save mixes you like as presets, star your favorites and reuse them in one tap.</string>
+    <string name="help_pitch_t">Find my tone, notch and reset</string>
+    <string name="help_pitch_b">If you can roughly match the pitch of your tinnitus with the tone finder (100 Hz to 16 kHz, with fine adjustment), save it to your profile. The notch layer then filters a narrow band around that frequency out of pink noise, so the sound around your tinnitus stays while the exact pitch is carved out. Coordinated-reset sequences play short randomized tones around the same frequency. These are comfort tools only — evidence varies by person and they promise nothing.</string>
+    <string name="help_binaural_t">Binaural and isochronic tones</string>
+    <string name="help_binaural_b">Binaural beats (delta 2 Hz, theta 6 Hz, alpha 10 Hz, beta 18 Hz) need headphones: each ear receives a slightly different tone and your brain perceives the difference as a slow pulse. Isochronic tones pulse a single tone in the open air, so they also work through speakers. People use them for relaxation or focus; effects are subjective.</string>
+    <string name="help_timer_t">Timer, background and sleep mode</string>
+    <string name="help_timer_b">Playback keeps going with the screen off, with controls in the notification and on the lock screen. The timer counts down and fades out gently; the "Until I fall asleep" option slowly lowers the volume over 45 minutes and then stops. Sleep mode dims the screen to a bare minimum. You can also set a daily reminder notification.</string>
+    <string name="help_breathe_t">Breathing guide</string>
+    <string name="help_breathe_b">Three patterns: coherent (5 s in, 5 s out), box (4-4-4-4) and 4-7-8. Follow the circle and let the app count for you. With "Sync with the sound" on, the mix volume smoothly follows your breathing while something plays.</string>
+    <string name="help_diary_t">Diary and progress</string>
+    <string name="help_diary_b">Log perceived volume, annoyance and sleep quality from 0 to 10, plus a short note. Weekly and monthly charts show averages so trends are easier to see than daily spikes. Export everything to CSV whenever you want — it never leaves the device unless you share it.</string>
+    <string name="help_export_t">Exporting your mix</string>
+    <string name="help_export_b">Render the current mix offline to WAV (lossless) or M4A/AAC (compressed), from 1 minute to 8 hours, with optional fades or a perfect loop. WAV here is capped at 60 minutes because of its size. MP3/OGG are not offered because no reliable offline encoder is available; the WAV file can be converted anywhere.</string>
+    <string name="help_safety_t">Volume safety</string>
+    <string name="help_safety_b">Three layers of protection: playback always fades in slowly, a soft limiter caps peaks at the ceiling you set during calibration (Settings → Volume calibration), and if you listen loudly for a long stretch the app warns you. Keep sounds at a low, comfortable level, avoid falling asleep at high volume, and give your ears breaks. Sudden loud sounds should never happen — if one does, stop playback.</string>
+    <string name="help_backup_t">Backup</string>
+    <string name="help_backup_b">Export one .silentia file containing your presets, diary and (optionally) settings, and import it on another phone. Importing adds new entries and never overwrites existing ones. The file is a plain ZIP and is not encrypted — treat it like a document with your health notes.</string>
+    <string name="help_privacy_t">Privacy</string>
+    <string name="help_privacy_b">Silentia has no internet permission at all. Sounds are synthesized on the device, the diary and settings live in the app private storage, and nothing is uploaded, tracked or shared unless you explicitly export a mix, a CSV or a backup. No ads, no analytics, no accounts.</string>
+</resources>

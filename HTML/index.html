@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silentia by DSK · Alivio sonoro del acúfeno para Android</title>
+<meta name="description" content="Silentia: terapia sonora procedural para el acúfeno, el sueño y la concentración. Mezclador de 8 capas, buscador de tono (con modo niños), temporizador de sueño y diario. 100% sin conexión.">
+<meta property="og:title" content="Silentia by DSK">
+<meta property="og:description" content="Procedural sound therapy for tinnitus, sleep and focus. 100% offline. · Terapia sonora procedural para el acúfeno, el sueño y la concentración. 100% sin conexión.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/og.png">
+<link rel="icon" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{
+  --bg:#0a1730; --bg2:#0d1f40; --card:#12254a; --line:#27406e;
+  --ink:#eef4ff; --mute:#a9bedd; --teal:#00bfa5; --teal2:#35e0c8; --amber:#ffc46b;
+  --r:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:var(--teal2)}
+.wrap{max-width:1020px;margin:0 auto;padding:0 22px}
+svg.ic{width:26px;height:26px;flex:none;stroke:var(--teal2);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav{position:sticky;top:0;z-index:5;background:rgba(10,23,48,.92);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:16px;padding-top:10px;padding-bottom:10px}
+nav .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem;color:var(--ink);text-decoration:none}
+nav .brand img{width:34px;height:34px;border-radius:9px}
+nav .sp{flex:1}
+nav a.nl{color:var(--mute);text-decoration:none;font-size:.95rem;margin-right:16px}
+nav a.nl:hover{color:var(--ink)}
+.lang{border:1px solid var(--line);background:#ffffff10;color:var(--ink);border-radius:999px;padding:6px 15px;cursor:pointer;font-weight:700;font-family:inherit}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 30px;border-radius:14px;background:var(--teal);color:#04231d;font-weight:800;font-size:1.08rem;text-decoration:none}
+.btn:hover{background:var(--teal2)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn.sm{padding:9px 18px;font-size:.95rem;border-radius:11px}
+header{position:relative;overflow:hidden;background:var(--bg2)}
+header .rings{position:absolute;inset:0;background:repeating-radial-gradient(circle at 82% 22%,transparent 0 74px,rgba(0,229,255,.055) 74px 76px,transparent 76px 150px);pointer-events:none}
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:34px;align-items:center;padding:64px 0 58px;position:relative}
+.hero img.app{width:190px;height:190px;border-radius:48px}
+.hero h1{font-size:clamp(2.4rem,5.5vw,3.7rem);line-height:1.08;margin:0 0 10px}
+.hero h1 small{font-size:.42em;color:var(--mute);font-weight:600}
+.lead{font-size:1.18rem;color:var(--mute);max-width:560px;margin:0 0 18px}
+.warn{display:flex;gap:12px;align-items:flex-start;border:1px solid #7a5b21;background:#2a2110;border-radius:14px;padding:13px 16px;max-width:580px;margin-bottom:24px;font-size:.96rem;color:#f3ddb0}
+.warn svg{stroke:var(--amber)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.ver{margin-top:14px;font-size:.92rem;color:var(--mute)}
+section{padding:52px 0}
+section.alt{background:var(--bg2)}
+h2{font-size:1.85rem;margin:0 0 8px}
+.sub{color:var(--mute);max-width:680px;margin:0 0 28px}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:14px 34px}
+.feat .f{display:flex;gap:14px;padding:16px 4px;border-bottom:1px solid var(--line)}
+.feat .f b{display:block}
+.feat .f span{color:var(--mute);font-size:.96rem}
+.shots{display:flex;gap:16px;overflow-x:auto;padding:6px 2px 18px}
+.shots img{width:230px;border-radius:22px;border:1px solid var(--line);flex:none}
+ol.steps{max-width:680px;color:var(--mute);padding-left:22px}
+ol.steps li{margin-bottom:8px}
+details{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px;background:var(--card)}
+summary{cursor:pointer;font-weight:700}
+details p{color:var(--mute);margin:10px 0 4px}
+.dlbox{text-align:center}
+.dlbox .big{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;margin:6px 0 10px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:.92rem}
+footer .wrap{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+footer .sp{flex:1}
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;text-align:center;padding-top:44px}
+  .hero img.app{margin:0 auto;width:140px;height:140px}
+  .lead,.warn{margin-left:auto;margin-right:auto}
+  .cta{justify-content:center}
+  .feat{grid-template-columns:1fr}
+  nav a.nl{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 12c2.5-6 5-6 7 0s4.5 6 7 0 4-4.5 6-2"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+  <symbol id="i-kids" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.5c1 1.4 2.2 2 3.5 2s2.5-.6 3.5-2"/><path d="M9 9.5h.01M15 9.5h.01"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4 6.8 6.8 0 0 0 20 14.5z"/></symbol>
+  <symbol id="i-breath" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h13v16H5z"/><path d="M9 4v16"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-5-5m5 5l5-5"/><path d="M4 20h16"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3L2.5 20h19L12 3z"/><path d="M12 10v4m0 3h.01"/></symbol>
+</svg>
+
+<nav><div class="wrap">
+  <a class="brand" href="#"><img src="icon.svg" alt="">Silentia <span style="color:var(--mute);font-weight:600">by DSK</span></a>
+  <span class="sp"></span>
+  <a class="nl" href="#funciones" data-es="Funciones" data-en="Features">Funciones</a>
+  <a class="nl" href="#capturas" data-es="Capturas" data-en="Screenshots">Capturas</a>
+  <a class="nl" href="#faq">FAQ</a>
+  <a class="btn sm" id="dl-nav" href="https://github.com/dskmusic/silentia/releases/latest/download/Silentia.apk"><svg class="ic" style="width:18px;height:18px;stroke:#04231d"><use href="#i-down"/></svg><span data-es="Descargar" data-en="Download">Descargar</span></a>
+  <button class="lang" id="lang" aria-label="Idioma / Language">EN</button>
+</div></nav>
+
+<header><div class="rings"></div><div class="wrap hero">
+  <div>
+    <h1>Silentia <small>by DSK</small></h1>
+    <p class="lead" data-es="Terapia sonora procedural para el acúfeno: crea tu mezcla en el móvil, enmascara el pitido con suavidad y duérmete con una rampa de volumen. Sin archivos de sonido, sin internet, sin cuenta." data-en="Procedural sound therapy for tinnitus: build your mix on the phone, gently mask the ringing and fall asleep on a volume ramp. No sound files, no internet, no account.">Terapia sonora procedural para el acúfeno: crea tu mezcla en el móvil, enmascara el pitido con suavidad y duérmete con una rampa de volumen. Sin archivos de sonido, sin internet, sin cuenta.</p>
+    <div class="warn"><svg class="ic"><use href="#i-warn"/></svg><span data-es="<b>Importante:</b> Silentia ayuda a relajarte y a enmascarar el sonido, pero <b>no es un dispositivo médico y no cura el acúfeno</b>. Para diagnóstico y tratamiento, acude a un otorrino o audiólogo. Escucha siempre a volumen bajo." data-en="<b>Important:</b> Silentia helps you relax and mask the sound, but it is <b>not a medical device and does not cure tinnitus</b>. For diagnosis and treatment, see an ENT doctor or audiologist. Always listen at a low volume."><b>Importante:</b> Silentia ayuda a relajarte y a enmascarar el sonido, pero <b>no es un dispositivo médico y no cura el acúfeno</b>. Para diagnóstico y tratamiento, acude a un otorrino o audiólogo. Escucha siempre a volumen bajo.</span></div>
+    <div class="cta">
+      <a class="btn" id="dl-main" href="https://github.com/dskmusic/silentia/releases/latest/download/Silentia.apk"><svg class="ic" style="stroke:#04231d"><use href="#i-down"/></svg><span data-es="Descargar versión más reciente" data-en="Download the latest version">Descargar versión más reciente</span></a>
+      <a class="btn ghost" href="https://github.com/dskmusic/silentia" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <p class="ver" id="ver-line"><a href="https://github.com/dskmusic/silentia/releases/latest" target="_blank" rel="noopener" data-es="Ver todas las versiones en GitHub" data-en="See all releases on GitHub">Ver todas las versiones en GitHub</a></p>
+  </div>
+  <img class="app" src="icon.svg" alt="Silentia">
+</div></header>
+
+<section id="funciones"><div class="wrap">
+  <h2 data-es="Sonido hecho en tu móvil, no archivos" data-en="Sound made on your phone, not files">Sonido hecho en tu móvil, no archivos</h2>
+  <p class="sub" data-es="Cada sonido se sintetiza en directo, así que los bucles nunca se cortan ni hacen clic. Combina hasta 8 capas, dale forma a cada una y guarda tus presets." data-en="Every sound is synthesized live, so loops never cut or click. Combine up to 8 layers, shape each one and save your presets.">Cada sonido se sintetiza en directo, así que los bucles nunca se cortan ni hacen clic. Combina hasta 8 capas, dale forma a cada una y guarda tus presets.</p>
+  <div class="feat">
+    <div class="f"><svg class="ic"><use href="#i-wave"/></svg><div><b data-es="Seis colores de ruido y naturaleza sintetizada" data-en="Six noise colors and synthesized nature">Seis colores de ruido y naturaleza sintetizada</b><span data-es="Blanco, rosa, marrón, azul, gris y verde, más lluvia, tormenta, olas, viento, arroyo, fuego y grillos: todo generado, sin samples." data-en="White, pink, brown, blue, grey and green, plus rain, storm, waves, wind, a stream, fire and crickets: all generated, no samples.">Blanco, rosa, marrón, azul, gris y verde, más lluvia, tormenta, olas, viento, arroyo, fuego y grillos: todo generado, sin samples.</span></div></div>
+    <div class="f"><svg class="ic"><use href="#i-layers"/></svg><div><b data-es="Mezclador de 8 capas con EQ" data-en="8-layer mixer with EQ">Mezclador de 8 capas con EQ</b><span data-es="Volumen, pan y filtros por capa, ecualizador de 5 bandas, presets de fábrica y los tuyos, con favoritos." data-en="Per-layer volume, pan and filters, a 5-band equalizer, factory presets and your own, with favorites.">Volumen, pan y filtros por capa, ecualizador de 5 bandas, presets de fábrica y los tuyos, con favoritos.</span></div></div>
+    <div class="f"><svg class="ic"><use href="#i-target"/></svg><div><b data-es="Muesca y reajuste en tu frecuencia" data-en="Notch and reset at your frequency">Muesca y reajuste en tu frecuencia</b><span data-es="El buscador de tono identifica tu pitido (100 Hz a 16 kHz) y la capa de muesca excava justo esa banda del ruido rosa." data-en="The tone finder identifies your pitch (100 Hz to 16 kHz) and the notch layer carves exactly that band out of pink noise.">El buscador de tono identifica tu pitido (100 Hz a 16 kHz) y la capa de muesca excava justo esa banda del ruido rosa.</span></div></div>
+    <div class="f"><svg class="ic"><use href="#i-kids"/></svg><div><b data-es="Modo niños: el juego del cohete" data-en="Kids mode: the rocket game">Modo niños: el juego del cohete</b><span data-es="Un juego de botones grandes para que los peques encuentren su pitido, con el volumen bajo a propósito y confirmación de un adulto para guardarlo." data-en="A big-button game so children can find their beep, with the volume kept low on purpose and a grown-up confirming before it is saved.">Un juego de botones grandes para que los peques encuentren su pitido, con el volumen bajo a propósito y confirmación de un adulto para guardarlo.</span></div></div>
+    <div class="f"><svg class="ic"><use href="#i-moon"/></svg><div><b data-es="Dormir sin cortes" data-en="Sleep without interruptions">Dormir sin cortes</b><span data-es="Temporizador con fundido suave, rampa «hasta que me duerma», reproducción con la pantalla apagada y modo sueño tenue." data-en="Timer with a soft fade-out, an “until I fall asleep” ramp, playback with the screen off and a dim sleep mode.">Temporizador con fundido suave, rampa «hasta que me duerma», reproducción con la pantalla apagada y modo sueño tenue.</span></div></div>
+    <div class="f"><svg class="ic"><use href="#i-book"/></svg><div><b data-es="Diario y respiración" data-en="Diary and breathing">Diario y respiración</b><span data-es="Anota volumen percibido, molestia y sueño cada día, mira la gráfica semanal o mensual y exporta a CSV. Y respira guiado, sincronizado con tu mezcla." data-en="Log perceived volume, annoyance and sleep every day, see the weekly or monthly chart and export to CSV. And breathe along, synced with your mix.">Anota volumen percibido, molestia y sueño cada día, mira la gráfica semanal o mensual y exporta a CSV. Y respira guiado, sincronizado con tu mezcla.</span></div></div>
+  </div>
+</div></section>
+
+<section class="alt" id="capturas"><div class="wrap">
+  <h2 data-es="Capturas" data-en="Screenshots">Capturas</h2>
+  <p class="sub" data-es="Inicio, mezclador, el juego del cohete para niños, respiración y diario." data-en="Home, mixer, the rocket game for kids, breathing and diary.">Inicio, mezclador, el juego del cohete para niños, respiración y diario.</p>
+  <div class="shots">
+    <img src="img/shot-01-home.jpg" alt="Silentia — inicio" loading="lazy">
+    <img src="img/shot-02-mixer.jpg" alt="Silentia — mezclador" loading="lazy">
+    <img src="img/shot-03-pitch.jpg" alt="Silentia — buscador de tono (niños)" loading="lazy">
+    <img src="img/shot-04-breathe.jpg" alt="Silentia — respiración" loading="lazy">
+    <img src="img/shot-05-diary.jpg" alt="Silentia — diario" loading="lazy">
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 data-es="Seguro por dentro, privado por fuera" data-en="Safe inside, private outside">Seguro por dentro, privado por fuera</h2>
+  <div class="feat">
+    <div class="f"><svg class="ic"><use href="#i-shield"/></svg><div><b data-es="El volumen, con techo" data-en="Volume, with a ceiling">El volumen, con techo</b><span data-es="Calibración guiada, limitador suave, fundido de entrada obligatorio al empezar y aviso si escuchas fuerte mucho rato." data-en="Guided calibration, a soft limiter, a mandatory gentle fade-in on every start and a warning after long loud listening.">Calibración guiada, limitador suave, fundido de entrada obligatorio al empezar y aviso si escuchas fuerte mucho rato.</span></div></div>
+    <div class="f"><svg class="ic"><use href="#i-down"/></svg><div><b data-es="Exporta tu mezcla" data-en="Export your mix">Exporta tu mezcla</b><span data-es="Renderiza sin conexión a WAV o M4A/AAC de 1 minuto a 8 horas, con fundidos o bucle perfecto, y compártela donde quieras." data-en="Render offline to WAV or M4A/AAC from 1 minute to 8 hours, with fades or a perfect loop, and share it anywhere.">Renderiza sin conexión a WAV o M4A/AAC de 1 minuto a 8 horas, con fundidos o bucle perfecto, y compártela donde quieras.</span></div></div>
+  </div>
+</div></section>
+
+<section class="alt" id="descargar"><div class="wrap dlbox">
+  <h2 data-es="Descargar" data-en="Download">Descargar</h2>
+  <p class="big" data-es="Tu mezcla, en tu bolsillo" data-en="Your mix, in your pocket">Tu mezcla, en tu bolsillo</p>
+  <p class="sub" style="margin-inline:auto" data-es="Descarga directa de la última versión desde GitHub: instalas el APK firmado y listo, sin tienda de por medio. Android 8.0 o superior." data-en="Direct download of the latest version from GitHub: install the signed APK and you are set, no store in between. Android 8.0 or newer.">Descarga directa de la última versión desde GitHub: instalas el APK firmado y listo, sin tienda de por medio. Android 8.0 o superior.</p>
+  <a class="btn" id="dl-big" href="https://github.com/dskmusic/silentia/releases/latest/download/Silentia.apk"><svg class="ic" style="stroke:#04231d"><use href="#i-down"/></svg><span data-es="Descargar la versión más reciente" data-en="Download the latest version">Descargar la versión más reciente</span></a>
+  <ol class="steps" style="text-align:left;margin:26px auto 0">
+    <li data-es="Descarga <b>Silentia.apk</b> en tu móvil Android." data-en="Download <b>Silentia.apk</b> on your Android phone.">Descarga <b>Silentia.apk</b> en tu móvil Android.</li>
+    <li data-es="Ábrela. Si Android lo pide, permite <b>instalar apps de este origen</b> (orígenes desconocidos) solo para esta descarga." data-en="Open it. If Android asks, allow <b>installing apps from this source</b> (unknown sources) just for this download.">Ábrela. Si Android lo pide, permite <b>instalar apps de este origen</b> (orígenes desconocidos) solo para esta descarga.</li>
+    <li data-es="Sin actualizaciones automáticas: vuelve aquí cuando salga una versión nueva e instálala encima de la anterior." data-en="No automatic updates: come back here when a new version is out and install it over the old one.">Sin actualizaciones automáticas: vuelve aquí cuando salga una versión nueva e instálala encima de la anterior.</li>
+  </ol>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2>FAQ</h2>
+  <details><summary data-es="¿Silentia cura el acúfeno?" data-en="Does Silentia cure tinnitus?">¿Silentia cura el acúfeno?</summary><p data-es="No. Silentia no es un dispositivo médico: no diagnostica, trata ni cura. Puede hacer el silencio menos vacío (enmascaramiento suave y relajación) y ayudarte a llevar un diario para ver patrones. Si el acúfeno te preocupa, acude a un otorrino o audiólogo." data-en="No. Silentia is not a medical device: it does not diagnose, treat or cure. It can make silence less empty (gentle masking and relaxation) and help you keep a diary to spot patterns. If your tinnitus worries you, see an ENT doctor or audiologist.">No. Silentia no es un dispositivo médico: no diagnostica, trata ni cura. Puede hacer el silencio menos vacío (enmascaramiento suave y relajación) y ayudarte a llevar un diario para ver patrones. Si el acúfeno te preocupa, acude a un otorrino o audiólogo.</p></details>
+  <details><summary data-es="¿Necesita internet o cuenta?" data-en="Does it need internet or an account?">¿Necesita internet o cuenta?</summary><p data-es="No. Ni siquiera tiene permiso de internet: todo se sintetiza y se guarda en tu móvil. Sin anuncios, sin analítica y sin rastreo." data-en="No. It does not even hold the internet permission: everything is synthesized and stored on your phone. No ads, no analytics, no tracking.">No. Ni siquiera tiene permiso de internet: todo se sintetiza y se guarda en tu móvil. Sin anuncios, sin analítica y sin rastreo.</p></details>
+  <details><summary data-es="¿Qué es el modo niños?" data-en="What is kids mode?">¿Qué es el modo niños?</summary><p data-es="Un juego de botones grandes («el cohete») para que un niño identifique la frecuencia de su pitido: el tono sube despacio y se toca el botón grande al sonar «como el mío». El volumen se queda bajo a propósito y un adulto confirma antes de guardar." data-en="A big-button game (“the rocket”) for a child to identify the frequency of their beep: the tone slowly climbs and the big button is tapped when it sounds “like mine”. The volume stays low on purpose and a grown-up confirms before saving.">Un juego de botones grandes («el cohete») para que un niño identifique la frecuencia de su pitido: el tono sube despacio y se toca el botón grande al sonar «como el mío». El volumen se queda bajo a propósito y un adulto confirma antes de guardar.</p></details>
+  <details><summary data-es="¿Puedo exportar MP3 u OGG?" data-en="Can I export MP3 or OGG?">¿Puedo exportar MP3 u OGG?</summary><p data-es="La app exporta WAV (sin pérdida) y M4A/AAC: no hay un codificador MP3/OGG sin conexión fiable en Android. El WAV es el máster y puedes convertirlo en cualquier sitio." data-en="The app exports WAV (lossless) and M4A/AAC: there is no reliable offline MP3/OGG encoder on Android. WAV is the master and can be converted anywhere.">La app exporta WAV (sin pérdida) y M4A/AAC: no hay un codificador MP3/OGG sin conexión fiable en Android. El WAV es el máster y puedes convertirlo en cualquier sitio.</p></details>
+  <details><summary data-es="¿Mis notas del diario salen del móvil?" data-en="Does my diary leave the phone?">¿Mis notas del diario salen del móvil?</summary><p data-es="No. El diario, tus presets y tus copias .silentia viven en tu dispositivo. Solo salen si tú exportas un CSV o una copia." data-en="No. The diary, your presets and your .silentia backups live on your device. They only leave if you export a CSV or a backup yourself.">No. El diario, tus presets y tus copias .silentia viven en tu dispositivo. Solo salen si tú exportas un CSV o una copia.</p></details>
+</div></section>
+
+<footer><div class="wrap">
+  <span>Silentia by DSK · Apache 2.0</span>
+  <span class="sp"></span>
+  <a href="https://github.com/dskmusic/silentia" target="_blank" rel="noopener">GitHub</a>
+  <a href="https://github.com/dskmusic/silentia/blob/main/LICENSE" target="_blank" rel="noopener" data-es="Licencia Apache 2.0" data-en="Apache 2.0 license">Licencia Apache 2.0</a>
+  <a href="privacidad.html" data-es="Privacidad" data-en="Privacy">Privacidad</a>
+  <a href="https://github.com/dskmusic/silentia/releases/latest/download/Silentia.apk" data-es="Descargar" data-en="Download">Descargar</a>
+</div></footer>
+
+<script>
+(function () {
+  var stored = null;
+  try { stored = localStorage.getItem('silentia-lang'); } catch (e) {}
+  var lang = (stored || (navigator.language || 'es').slice(0, 2)) === 'en' ? 'en' : 'es';
+  var titles = { es: 'Silentia by DSK · Alivio sonoro del acúfeno para Android', en: 'Silentia by DSK · Sound relief for tinnitus on Android' };
+  var descs = {
+    es: 'Silentia: terapia sonora procedural para el acúfeno, el sueño y la concentración. 100% sin conexión.',
+    en: 'Silentia: procedural sound therapy for tinnitus, sleep and focus. 100% offline.'
+  };
+  var lastRel = null;
+  function renderVer() {
+    var el = document.getElementById('ver-line');
+    if (!el || !lastRel) return;
+    var bits = [lastRel.tag_name || ''];
+    if (lastRel.published_at) bits.push(new Date(lastRel.published_at).toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-US', { day: 'numeric', month: 'short', year: 'numeric' }));
+    if (lastRel.apkSize) bits.push(lastRel.apkSize);
+    el.innerHTML = '<a href="https://github.com/dskmusic/silentia/releases/latest" target="_blank" rel="noopener">' +
+      (lang === 'es' ? 'Última versión' : 'Latest version') + ': ' + bits.filter(Boolean).join(' · ') + '</a>';
+  }
+  function apply() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-es]').forEach(function (e) { e.innerHTML = e.getAttribute('data-' + lang); });
+    document.getElementById('lang').textContent = lang === 'es' ? 'EN' : 'ES';
+    document.title = titles[lang];
+    document.querySelector('meta[name=description]').setAttribute('content', descs[lang]);
+    renderVer();
+  }
+  document.getElementById('lang').onclick = function () {
+    lang = lang === 'es' ? 'en' : 'es';
+    try { localStorage.setItem('silentia-lang', lang); } catch (e) {}
+    apply();
+  };
+  apply();
+  // Última versión de GitHub: apunta los botones al APK de esa release (si falla, quedan los de /latest).
+  fetch('https://api.github.com/repos/dskmusic/silentia/releases/latest')
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (rel) {
+      if (!rel) return;
+      var apk = (rel.assets || []).filter(function (a) { return a.name === 'Silentia.apk'; })[0];
+      if (apk) {
+        ['dl-nav', 'dl-main', 'dl-big'].forEach(function (id) { var el = document.getElementById(id); if (el) el.href = apk.browser_download_url; });
+        lastRel = { tag_name: rel.tag_name, published_at: rel.published_at, apkSize: (apk.size / 1048576).toFixed(1) + ' MB' };
+        renderVer();
+      }
+    })
+    .catch(function () {});
+})();
+</script>
+</body>
+</html>

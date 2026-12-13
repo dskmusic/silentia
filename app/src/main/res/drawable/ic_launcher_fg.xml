@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Versión vectorial para el logo en la app: círculos concéntricos y onda con degradado por tramos
+     (el icono del lanzador usa el PNG maskable por densidades, misma imagen). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#00000000" android:strokeColor="#FF5568A8" android:strokeAlpha="0.55"
+        android:strokeWidth="2.5" android:pathData="M18,54a36,36 0 1,1 72,0a36,36 0 1,1 -72,0" />
+    <path android:fillColor="#00000000" android:strokeColor="#FF5568A8" android:strokeAlpha="0.55"
+        android:strokeWidth="2.5" android:pathData="M29,54a25,25 0 1,1 50,0a25,25 0 1,1 -50,0" />
+    <path android:fillColor="#00000000" android:strokeColor="#FF5568A8" android:strokeAlpha="0.55"
+        android:strokeWidth="2.5" android:pathData="M40,54a14,14 0 1,1 28,0a14,14 0 1,1 -28,0" />
+    <path android:fillColor="#00000000" android:strokeColor="#FFB9A7F5" android:strokeWidth="6"
+        android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M14,62 C17,44 21,78 26,66 C29,59 30,48 34,44" />
+    <path android:fillColor="#00000000" android:strokeColor="#FF8FD0F5" android:strokeWidth="6"
+        android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M34,44 C38,40 40,50 44,60 C47,67 50,66 53,58 C55,53 57,50 60,51" />
+    <path android:fillColor="#00000000" android:strokeColor="#FF5FE3C8" android:strokeWidth="6"
+        android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M60,51 C65,52 68,60 74,59 C80,58 86,53 92,54" />
+    <path android:fillColor="#FFC9F7E8" android:pathData="M92,49.5a4.5,4.5 0 1,1 9,0a4.5,4.5 0 1,1 -9,0" />
+</vector>
