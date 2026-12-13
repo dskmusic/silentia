@@ -98,7 +98,7 @@
     <string name="diary_volume_short">Volumen</string>
     <string name="diary_annoyance_short">Molestia</string>
     <string name="diary_sleep_short">Sueño</string>
-    <string name="sleep_hint">Toca en cualquier sitio para salir del modo sueño</string>
+    <string name="sleep_hint">Toca en cualquier sitio para volver</string>
 
     <!-- Mixer -->
     <string name="mixer_title">Mezclador</string>
@@ -112,6 +112,13 @@
     <string name="preset_saved_ok">Preset guardado</string>
     <string name="delete_preset_body">Este preset se eliminará. No se puede deshacer.</string>
     <string name="unfav_confirm_body">Este preset dejará de ser favorito.</string>
+    <string name="presets_open">Explorar presets</string>
+    <string name="presets_open_sub">%1$s de fábrica · %2$s míos · %3$s favoritos</string>
+    <string name="presets_search">Buscar presets</string>
+    <string name="presets_no_results">Ningún preset coincide con tu búsqueda.</string>
+    <string name="preview">Preescuchar</string>
+    <string name="preset_one_layer">1 sonido</string>
+    <string name="preset_many_layers" formatted="false">%d sonidos</string>
     <string name="layers">Capas de sonido</string>
     <string name="add_layer">Añadir capa</string>
     <string name="no_layers">Aún no hay capas. Añade una para empezar tu mezcla.</string>

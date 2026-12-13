@@ -112,6 +112,13 @@
     <string name="preset_saved_ok">Preset saved</string>
     <string name="delete_preset_body">This preset will be deleted. This cannot be undone.</string>
     <string name="unfav_confirm_body">This preset will be removed from favorites.</string>
+    <string name="presets_open">Browse presets</string>
+    <string name="presets_open_sub">%1$s factory · %2$s mine · %3$s favorites</string>
+    <string name="presets_search">Search presets</string>
+    <string name="presets_no_results">No presets match your search.</string>
+    <string name="preview">Preview</string>
+    <string name="preset_one_layer">1 sound</string>
+    <string name="preset_many_layers" formatted="false">%d sounds</string>
     <string name="layers">Sound layers</string>
     <string name="add_layer">Add layer</string>
     <string name="no_layers">No layers yet. Add one to start building your mix.</string>

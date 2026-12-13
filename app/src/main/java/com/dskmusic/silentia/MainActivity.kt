@@ -62,6 +62,7 @@ import com.dskmusic.silentia.ui.HelpScreen
 import com.dskmusic.silentia.ui.HomeScreen
 import com.dskmusic.silentia.ui.MixerScreen
 import com.dskmusic.silentia.ui.PitchScreen
+import com.dskmusic.silentia.ui.PresetsScreen
 import com.dskmusic.silentia.ui.SettingsScreen
 import com.dskmusic.silentia.ui.SilentiaTheme
 import com.dskmusic.silentia.ui.TutorialScreen
@@ -69,6 +70,7 @@ import com.dskmusic.silentia.ui.TutorialScreen
 sealed interface Screen {
     data object Home : Screen
     data object Mixer : Screen
+    data object Presets : Screen
     data object Pitch : Screen
     data object Breathe : Screen
     data object Diary : Screen
@@ -235,6 +237,7 @@ private fun Root(incoming: androidx.compose.runtime.MutableState<Uri?>) {
         when (nav.current) {
             Screen.Home -> HomeScreen(nav) { setSleep(true) }
             Screen.Mixer -> MixerScreen(nav) { setSleep(true) }
+            Screen.Presets -> PresetsScreen(nav)
             Screen.Pitch -> PitchScreen(nav)
             Screen.Breathe -> BreatheScreen(nav)
             Screen.Diary -> DiaryScreen(nav)

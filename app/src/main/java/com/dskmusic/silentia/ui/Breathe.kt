@@ -1,7 +1,14 @@
 package com.dskmusic.silentia.ui
 
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -13,6 +20,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Pause
@@ -28,6 +36,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -36,6 +45,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -47,7 +62,10 @@ import com.dskmusic.silentia.SilentiaApp
 import com.dskmusic.silentia.audio.AudioController
 import com.dskmusic.silentia.audio.PlayState
 import kotlinx.coroutines.delay
+import kotlin.math.PI
 import kotlin.math.ceil
+import kotlin.math.cos
+import kotlin.math.sin
 
 private data class Seg(val sec: Float, val to: Float, val label: Int)
 
@@ -66,7 +84,11 @@ fun BreatheScreen(nav: Nav) {
     var phase by remember { mutableIntStateOf(R.string.breath_in) }
     var secondsLeft by remember { mutableIntStateOf(0) }
     var cycles by remember { mutableIntStateOf(0) }
+    var progress by remember { mutableFloatStateOf(0f) } // avance de la fase actual (0..1), para el arco
     val scale = remember { Animatable(1f) }
+    // Órbita lenta de puntitos alrededor del círculo: vida tranquila incluso en pausa.
+    val orbit = rememberInfiniteTransition(label = "breathOrbit")
+    val orbitDeg by orbit.animateFloat(0f, 360f, infiniteRepeatable(tween(30000, easing = LinearEasing)), label = "orbitDeg")
 
     DisposableEffect(Unit) {
         onDispose { AudioController.mixer.breathLevel = 1f }
@@ -79,6 +101,7 @@ fun BreatheScreen(nav: Nav) {
         while (true) {
             for (seg in segs) {
                 phase = seg.label
+                progress = 0f
                 val start = scale.value
                 val totalMs = (seg.sec * 1000).toInt()
                 var elapsed = 0
@@ -86,6 +109,7 @@ fun BreatheScreen(nav: Nav) {
                     delay(50)
                     elapsed += 50
                     val f = (elapsed.toFloat() / totalMs).coerceIn(0f, 1f)
+                    progress = f
                     scale.snapTo(start + (seg.to - start) * f)
                     secondsLeft = ceil((totalMs - elapsed) / 1000f).toInt().coerceAtLeast(0)
                 }
@@ -112,18 +136,55 @@ fun BreatheScreen(nav: Nav) {
                     Chip(p.breathPattern == i, { p.breathPattern = i }) { Text(stringResource(res), maxLines = 1) }
                 }
             }
-            Box(Modifier.fillMaxWidth().height(300.dp), contentAlignment = Alignment.Center) {
+            val primary = MaterialTheme.colorScheme.primary
+            Box(Modifier.fillMaxWidth().height(340.dp), contentAlignment = Alignment.Center) {
+                Canvas(Modifier.size(320.dp)) {
+                    val c = center
+                    val rad = size.minDimension / 2f
+                    val p = ((scale.value - 1f) / 0.25f).coerceIn(0f, 1f)
+                    val ringScale = 0.96f + 0.10f * p
+                    // Halo suave detrás del círculo.
+                    drawCircle(
+                        brush = Brush.radialGradient(listOf(primary.copy(alpha = 0.20f), Color.Transparent), center = c, radius = rad * 0.62f),
+                        radius = rad * 0.62f, center = c,
+                    )
+                    // Anillos que se expanden y contraen al ritmo de la fase.
+                    listOf(0.20f, 0.12f, 0.07f).forEachIndexed { i, a ->
+                        drawCircle(primary.copy(alpha = a), radius = rad * (0.80f + 0.07f * i) * ringScale, center = c, style = Stroke(width = 2.dp.toPx()))
+                    }
+                    // Puntitos en órbita lenta alrededor del círculo.
+                    for (i in 0 until 12) {
+                        val ang = (orbitDeg + i * 30f) * (PI / 180f).toFloat()
+                        val r = rad * 0.955f
+                        drawCircle(primary.copy(alpha = 0.35f), radius = 3.dp.toPx(), center = Offset(c.x + cos(ang) * r, c.y + sin(ang) * r))
+                    }
+                    // Arco de avance de la fase actual.
+                    if (progress > 0f) {
+                        val inset = rad * 0.88f
+                        drawArc(
+                            primary, startAngle = -90f, sweepAngle = 360f * progress, useCenter = false,
+                            topLeft = Offset(c.x - inset, c.y - inset), size = Size(inset * 2f, inset * 2f),
+                            style = Stroke(width = 6.dp.toPx(), cap = StrokeCap.Round),
+                        )
+                    }
+                }
                 Box(
-                    Modifier.size(210.dp).scale(scale.value).clip(CircleShape).background(MaterialTheme.colorScheme.primaryContainer),
+                    Modifier.size(210.dp).scale(scale.value).clip(CircleShape)
+                        .background(Brush.radialGradient(listOf(primary.copy(alpha = 0.38f), MaterialTheme.colorScheme.primaryContainer)))
+                        .border(2.dp, primary.copy(alpha = 0.45f), CircleShape),
                     contentAlignment = Alignment.Center,
                 ) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text(stringResource(phase), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
-                        if (running) Text("$secondsLeft", style = MaterialTheme.typography.headlineMedium)
+                        Text(stringResource(phase), style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.onPrimaryContainer, textAlign = TextAlign.Center)
+                        if (running) Text("$secondsLeft", style = MaterialTheme.typography.displaySmall, color = MaterialTheme.colorScheme.onPrimaryContainer)
                     }
                 }
             }
-            Button({ running = !running }, Modifier.fillMaxWidth()) {
+            Button(
+                { if (running) { progress = 0f; secondsLeft = 0 }; running = !running },
+                Modifier.fillMaxWidth().height(56.dp),
+                shape = RoundedCornerShape(18.dp),
+            ) {
                 if (running) { Icon(Icons.Default.Pause, null); Text(stringResource(R.string.pause), Modifier.padding(start = 8.dp)) }
                 else { Icon(Icons.Default.PlayArrow, null); Text(stringResource(R.string.play), Modifier.padding(start = 8.dp)) }
             }

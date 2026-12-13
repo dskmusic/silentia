@@ -20,8 +20,9 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:clip}
 a{color:var(--teal2)}
+img{max-width:100%;height:auto}
 .wrap{max-width:1020px;margin:0 auto;padding:0 22px}
 svg.ic{width:26px;height:26px;flex:none;stroke:var(--teal2);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav{position:sticky;top:0;z-index:5;background:rgba(10,23,48,.92);border-bottom:1px solid var(--line)}
@@ -38,7 +39,7 @@ nav a.nl:hover{color:var(--ink)}
 .btn.sm{padding:9px 18px;font-size:.95rem;border-radius:11px}
 header{position:relative;overflow:hidden;background:var(--bg2)}
 header .rings{position:absolute;inset:0;background:repeating-radial-gradient(circle at 82% 22%,transparent 0 74px,rgba(0,229,255,.055) 74px 76px,transparent 76px 150px);pointer-events:none}
-.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:34px;align-items:center;padding:64px 0 58px;position:relative}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:34px;align-items:center;padding:64px 0 58px;position:relative}
 .hero img.app{width:190px;height:190px;border-radius:48px}
 .hero h1{font-size:clamp(2.4rem,5.5vw,3.7rem);line-height:1.08;margin:0 0 10px}
 .hero h1 small{font-size:.42em;color:var(--mute);font-weight:600}
@@ -49,14 +50,14 @@ header .rings{position:absolute;inset:0;background:repeating-radial-gradient(cir
 .ver{margin-top:14px;font-size:.92rem;color:var(--mute)}
 section{padding:52px 0}
 section.alt{background:var(--bg2)}
-h2{font-size:1.85rem;margin:0 0 8px}
+h2{font-size:clamp(1.5rem,4.5vw,1.85rem);margin:0 0 8px}
 .sub{color:var(--mute);max-width:680px;margin:0 0 28px}
-.feat{display:grid;grid-template-columns:1fr 1fr;gap:14px 34px}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 34px}
 .feat .f{display:flex;gap:14px;padding:16px 4px;border-bottom:1px solid var(--line)}
 .feat .f b{display:block}
 .feat .f span{color:var(--mute);font-size:.96rem}
-.shots{display:flex;gap:16px;overflow-x:auto;padding:6px 2px 18px}
-.shots img{width:230px;border-radius:22px;border:1px solid var(--line);flex:none}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px;padding:6px 2px 18px}
+.shots img{width:100%;border-radius:22px;border:1px solid var(--line)}
 ol.steps{max-width:680px;color:var(--mute);padding-left:22px}
 ol.steps li{margin-bottom:8px}
 details{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px;background:var(--card)}
@@ -74,6 +75,21 @@ footer .sp{flex:1}
   .cta{justify-content:center}
   .feat{grid-template-columns:1fr}
   nav a.nl{display:none}
+  section{padding:38px 0}
+  .wrap{padding:0 18px}
+}
+@media (max-width:480px){
+  .wrap{padding:0 16px}
+  nav .brand{font-size:.95rem;gap:8px}
+  nav a.btn.sm{padding:8px 12px;font-size:.85rem}
+  .lang{padding:6px 11px}
+  .hero{padding:36px 0 42px;gap:24px}
+  .hero img.app{width:120px;height:120px;border-radius:34px}
+  .lead{font-size:1.05rem}
+  .btn{padding:13px 20px;font-size:1rem}
+  .cta{flex-direction:column;align-items:stretch}
+  .cta .btn{justify-content:center}
+  details{padding:12px 14px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -106,7 +122,6 @@ footer .sp{flex:1}
   <div>
     <h1>Silentia <small>by DSK</small></h1>
     <p class="lead" data-es="Terapia sonora procedural para el acúfeno: crea tu mezcla en el móvil, enmascara el pitido con suavidad y duérmete con una rampa de volumen. Sin archivos de sonido, sin internet, sin cuenta." data-en="Procedural sound therapy for tinnitus: build your mix on the phone, gently mask the ringing and fall asleep on a volume ramp. No sound files, no internet, no account.">Terapia sonora procedural para el acúfeno: crea tu mezcla en el móvil, enmascara el pitido con suavidad y duérmete con una rampa de volumen. Sin archivos de sonido, sin internet, sin cuenta.</p>
-    <div class="warn"><svg class="ic"><use href="#i-warn"/></svg><span data-es="<b>Importante:</b> Silentia ayuda a relajarte y a enmascarar el sonido, pero <b>no es un dispositivo médico y no cura el acúfeno</b>. Para diagnóstico y tratamiento, acude a un otorrino o audiólogo. Escucha siempre a volumen bajo." data-en="<b>Important:</b> Silentia helps you relax and mask the sound, but it is <b>not a medical device and does not cure tinnitus</b>. For diagnosis and treatment, see an ENT doctor or audiologist. Always listen at a low volume."><b>Importante:</b> Silentia ayuda a relajarte y a enmascarar el sonido, pero <b>no es un dispositivo médico y no cura el acúfeno</b>. Para diagnóstico y tratamiento, acude a un otorrino o audiólogo. Escucha siempre a volumen bajo.</span></div>
     <div class="cta">
       <a class="btn" id="dl-main" href="https://github.com/dskmusic/silentia/releases/latest/download/Silentia.apk"><svg class="ic" style="stroke:#04231d"><use href="#i-down"/></svg><span data-es="Descargar versión más reciente" data-en="Download the latest version">Descargar versión más reciente</span></a>
       <a class="btn ghost" href="https://github.com/dskmusic/silentia" target="_blank" rel="noopener">GitHub</a>
@@ -131,11 +146,10 @@ footer .sp{flex:1}
 
 <section class="alt" id="capturas"><div class="wrap">
   <h2 data-es="Capturas" data-en="Screenshots">Capturas</h2>
-  <p class="sub" data-es="Inicio, mezclador, el juego del cohete para niños, respiración y diario." data-en="Home, mixer, the rocket game for kids, breathing and diary.">Inicio, mezclador, el juego del cohete para niños, respiración y diario.</p>
+  <p class="sub" data-es="Inicio, mezclador, respiración y diario." data-en="Home, mixer, breathing and diary.">Inicio, mezclador, respiración y diario.</p>
   <div class="shots">
     <img src="img/shot-01-home.jpg" alt="Silentia — inicio" loading="lazy">
     <img src="img/shot-02-mixer.jpg" alt="Silentia — mezclador" loading="lazy">
-    <img src="img/shot-03-pitch.jpg" alt="Silentia — buscador de tono (niños)" loading="lazy">
     <img src="img/shot-04-breathe.jpg" alt="Silentia — respiración" loading="lazy">
     <img src="img/shot-05-diary.jpg" alt="Silentia — diario" loading="lazy">
   </div>
@@ -168,6 +182,7 @@ footer .sp{flex:1}
   <details><summary data-es="¿Qué es el modo niños?" data-en="What is kids mode?">¿Qué es el modo niños?</summary><p data-es="Un juego de botones grandes («el cohete») para que un niño identifique la frecuencia de su pitido: el tono sube despacio y se toca el botón grande al sonar «como el mío». El volumen se queda bajo a propósito y un adulto confirma antes de guardar." data-en="A big-button game (“the rocket”) for a child to identify the frequency of their beep: the tone slowly climbs and the big button is tapped when it sounds “like mine”. The volume stays low on purpose and a grown-up confirms before saving.">Un juego de botones grandes («el cohete») para que un niño identifique la frecuencia de su pitido: el tono sube despacio y se toca el botón grande al sonar «como el mío». El volumen se queda bajo a propósito y un adulto confirma antes de guardar.</p></details>
   <details><summary data-es="¿Puedo exportar MP3 u OGG?" data-en="Can I export MP3 or OGG?">¿Puedo exportar MP3 u OGG?</summary><p data-es="La app exporta WAV (sin pérdida) y M4A/AAC: no hay un codificador MP3/OGG sin conexión fiable en Android. El WAV es el máster y puedes convertirlo en cualquier sitio." data-en="The app exports WAV (lossless) and M4A/AAC: there is no reliable offline MP3/OGG encoder on Android. WAV is the master and can be converted anywhere.">La app exporta WAV (sin pérdida) y M4A/AAC: no hay un codificador MP3/OGG sin conexión fiable en Android. El WAV es el máster y puedes convertirlo en cualquier sitio.</p></details>
   <details><summary data-es="¿Mis notas del diario salen del móvil?" data-en="Does my diary leave the phone?">¿Mis notas del diario salen del móvil?</summary><p data-es="No. El diario, tus presets y tus copias .silentia viven en tu dispositivo. Solo salen si tú exportas un CSV o una copia." data-en="No. The diary, your presets and your .silentia backups live on your device. They only leave if you export a CSV or a backup yourself.">No. El diario, tus presets y tus copias .silentia viven en tu dispositivo. Solo salen si tú exportas un CSV o una copia.</p></details>
+  <div class="warn" style="margin:26px auto 0;max-width:720px"><svg class="ic"><use href="#i-warn"/></svg><span data-es="<b>Importante:</b> Silentia ayuda a relajarte y a enmascarar el sonido, pero <b>no es un dispositivo médico y no cura el acúfeno</b>. Para diagnóstico y tratamiento, acude a un otorrino o audiólogo. Escucha siempre a volumen bajo." data-en="<b>Important:</b> Silentia helps you relax and mask the sound, but it is <b>not a medical device and does not cure tinnitus</b>. For diagnosis and treatment, see an ENT doctor or audiologist. Always listen at a low volume."><b>Importante:</b> Silentia ayuda a relajarte y a enmascarar el sonido, pero <b>no es un dispositivo médico y no cura el acúfeno</b>. Para diagnóstico y tratamiento, acude a un otorrino o audiólogo. Escucha siempre a volumen bajo.</span></div>
 </div></section>
 
 <footer><div class="wrap">

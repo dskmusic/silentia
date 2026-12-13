@@ -1,6 +1,7 @@
 package com.dskmusic.silentia.ui
 
 import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
@@ -52,6 +53,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
@@ -227,7 +229,10 @@ fun ColorPickerDialog(initial: Int, onDismiss: () -> Unit, onPick: (Int) -> Unit
 /** Logo de la app (el icono) con esquinas redondeadas. */
 @Composable
 fun AppLogo(size: Dp) {
-    Box(Modifier.size(size).clip(RoundedCornerShape(size / 4)).background(Color(0xFF0A1730))) {
+    // Latido muy suave y lento: la portada respira sin distraer.
+    val t = rememberInfiniteTransition(label = "logoPulse")
+    val pulse by t.animateFloat(1f, 1.045f, infiniteRepeatable(tween(1900, easing = LinearEasing), RepeatMode.Reverse), label = "logoPulseScale")
+    Box(Modifier.size(size).scale(pulse).clip(RoundedCornerShape(size / 4)).background(Color(0xFF0A1730))) {
         Image(painterResource(R.drawable.ic_launcher_fg), null, Modifier.size(size))
     }
 }

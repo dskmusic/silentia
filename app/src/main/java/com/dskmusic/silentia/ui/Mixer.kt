@@ -1,13 +1,16 @@
 package com.dskmusic.silentia.ui
 
 import android.content.Context
-import android.widget.Toast
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -17,9 +20,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Bedtime
-import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.material.icons.filled.Landscape
 import androidx.compose.material.icons.filled.LibraryMusic
@@ -28,8 +30,6 @@ import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Remove
-import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.filled.StarBorder
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material.icons.filled.Tune
@@ -43,7 +43,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
@@ -60,6 +59,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -166,21 +166,11 @@ fun MixerScreen(nav: Nav, onSleepMode: () -> Unit) {
     val layers = remember { mutableStateListOf<SoundLayer>().apply { addAll(AudioController.mixer.layers) } }
     val eq = remember { mutableStateListOf<Float>().apply { addAll(List(5) { i -> AudioController.mixer.eqGains.getOrElse(i) { 0f } }) } }
     var master by remember { mutableFloatStateOf(AudioController.mixer.masterTarget) }
-    var userPresets by remember { mutableStateOf<List<Preset>>(Store.loadUserPresets(ctx)) }
-    var saveDlg by remember { mutableStateOf(false) }
     var addDlg by remember { mutableStateOf(false) }
-    var renamePreset by remember { mutableStateOf<Preset?>(null) }
-    var deletePreset by remember { mutableStateOf<Preset?>(null) }
-    var unfavPreset by remember { mutableStateOf<Preset?>(null) }
     var removeLayer by remember { mutableStateOf<SoundLayer?>(null) }
-    val factory = remember(p.tinnitusFreq) { FactoryPresets.all(p.tinnitusFreq) }
+    val factoryCount = remember(p.tinnitusFreq) { FactoryPresets.all(p.tinnitusFreq).size }
+    val mineCount = remember { Store.loadUserPresets(ctx).size }
     val state = AudioController.state.value
-
-    fun syncFrom(pr: Preset) {
-        layers.clear(); layers.addAll(pr.layers)
-        eq.clear(); eq.addAll(List(5) { i -> pr.eq.getOrElse(i) { 0f } })
-        master = pr.master
-    }
 
     // Cada cambio de la mezcla se publica en el motor y se guarda como mezcla actual.
     LaunchedEffect(layers.toList(), eq.toList(), master) {
@@ -218,50 +208,29 @@ fun MixerScreen(nav: Nav, onSleepMode: () -> Unit) {
     ) { pad ->
         Column(Modifier.padding(pad).padding(horizontal = 16.dp).hintedScroll(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Section(R.string.presets)
-            // Fila deslizable de una sola línea: con 16 presets no ocupan media pantalla.
-            Row(Modifier.horizontalScrollCompat(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                factory.forEach { pr ->
-                    Chip(AudioController.lastPresetId == pr.id, {
-                        applyPreset(ctx, pr); syncFrom(pr)
-                    }) { Text(presetName(pr), maxLines = 1) }
-                }
-            }
-            val favs = (factory + userPresets).filter { it.id in p.favorites }
-            if (favs.isNotEmpty()) {
-                Section(R.string.fav_title)
-                Row(Modifier.horizontalScrollCompat(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    favs.forEach { pr ->
-                        Chip(AudioController.lastPresetId == pr.id && pr.key != "user", {
-                            applyPreset(ctx, pr); syncFrom(pr)
-                        }) {
-                            Icon(if (pr.id in p.favorites) Icons.Default.Star else Icons.Default.StarBorder, null, Modifier.size(16.dp))
-                            Text(presetName(pr), Modifier.padding(start = 4.dp), maxLines = 1)
-                        }
+            // Los presets viven en su propia ventana (lista completa, preescucha y gestión):
+            // aquí solo queda este acceso compacto para no enterrar las capas con desplazamiento.
+            Card(
+                Modifier.fillMaxWidth().clickable { nav.push(Screen.Presets) },
+                shape = RoundedCornerShape(18.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+            ) {
+                Row(Modifier.fillMaxWidth().padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Box(
+                        Modifier.size(48.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primaryContainer),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(Icons.Default.LibraryMusic, null, tint = MaterialTheme.colorScheme.primary)
                     }
-                }
-            }
-            Section(R.string.my_presets)
-            if (userPresets.isEmpty()) {
-                Text(stringResource(R.string.no_user_presets), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-            userPresets.forEach { pr ->
-                val fav = pr.id in p.favorites
-                Card(shape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
-                    Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text(presetName(pr), Modifier.weight(1f).padding(end = 8.dp), style = MaterialTheme.typography.titleSmall, maxLines = 1)
-                        IconButton({
-                            if (fav) unfavPreset = pr else p.setFavorite(pr.id, true)
-                        }) { Icon(if (fav) Icons.Default.Star else Icons.Default.StarBorder, stringResource(R.string.fav_title), tint = if (fav) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant) }
-                        IconButton({ renamePreset = pr }) { Icon(Icons.Default.Edit, stringResource(R.string.rename)) }
-                        IconButton({ deletePreset = pr }) { Icon(Icons.Default.Delete, stringResource(R.string.delete)) }
-                        TextButton({
-                            applyPreset(ctx, pr); syncFrom(pr); AudioController.play(ctx)
-                        }) { Text(stringResource(R.string.play), maxLines = 1) }
+                    Column(Modifier.weight(1f).padding(start = 12.dp, end = 8.dp)) {
+                        Text(stringResource(R.string.presets_open), style = MaterialTheme.typography.titleSmall, maxLines = 1)
+                        Text(
+                            stringResource(R.string.presets_open_sub, factoryCount, mineCount, p.favorites.size),
+                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1,
+                        )
                     }
+                    Icon(Icons.Default.ChevronRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-            }
-            OutlinedButton({ saveDlg = true }, Modifier.fillMaxWidth(), enabled = layers.isNotEmpty()) {
-                Icon(Icons.Default.Add, null); Text(stringResource(R.string.save_preset), Modifier.padding(start = 8.dp))
             }
 
             if (layers.any { it.kind == LayerKind.BINAURAL && it.enabled }) {
@@ -374,28 +343,6 @@ fun MixerScreen(nav: Nav, onSleepMode: () -> Unit) {
         }
     }
 
-    if (saveDlg) {
-        var name by remember { mutableStateOf("") }
-        AlertDialog(
-            onDismissRequest = { saveDlg = false },
-            title = { Text(stringResource(R.string.save_preset)) },
-            text = {
-                OutlinedTextField(name, { name = it }, singleLine = true, label = { Text(stringResource(R.string.preset_name)) })
-            },
-            confirmButton = {
-                Button({
-                    val pr = Preset(Store.newId(), "user", name.trim(), layers.toList(), eq.toList(), master)
-                    userPresets = userPresets + pr
-                    Store.saveUserPresets(ctx, userPresets)
-                    AudioController.lastPresetId = pr.id
-                    AudioController.lastPresetLabel = pr.name
-                    saveDlg = false
-                    Toast.makeText(ctx, ctx.getString(R.string.preset_saved_ok), Toast.LENGTH_SHORT).show()
-                }, enabled = name.isNotBlank()) { Text(stringResource(R.string.save)) }
-            },
-            dismissButton = { TextButton({ saveDlg = false }) { Text(stringResource(R.string.cancel)) } },
-        )
-    }
     if (addDlg) {
         AlertDialog(
             onDismissRequest = { addDlg = false },
@@ -426,53 +373,9 @@ fun MixerScreen(nav: Nav, onSleepMode: () -> Unit) {
             dismissButton = { TextButton({ addDlg = false }) { Text(stringResource(R.string.cancel)) } },
         )
     }
-    renamePreset?.let { pr ->
-        var name by remember(pr.id) { mutableStateOf(pr.name ?: "") }
-        AlertDialog(
-            onDismissRequest = { renamePreset = null },
-            title = { Text(stringResource(R.string.rename)) },
-            text = { OutlinedTextField(name, { name = it }, singleLine = true, label = { Text(stringResource(R.string.preset_name)) }) },
-            confirmButton = {
-                Button({
-                    val clean = name.trim()
-                    if (clean.isNotBlank()) {
-                        userPresets = userPresets.map { if (it.id == pr.id) it.copy(name = clean) else it }
-                        Store.saveUserPresets(ctx, userPresets)
-                    }
-                    renamePreset = null
-                }, enabled = name.isNotBlank()) { Text(stringResource(R.string.ok)) }
-            },
-            dismissButton = { TextButton({ renamePreset = null }) { Text(stringResource(R.string.cancel)) } },
-        )
-    }
-    deletePreset?.let { pr ->
-        AlertDialog(
-            onDismissRequest = { deletePreset = null },
-            title = { Text(stringResource(R.string.delete)) },
-            text = { Text(stringResource(R.string.delete_preset_body) + "\n" + presetName(pr)) },
-            confirmButton = {
-                Button({
-                    userPresets = userPresets.filter { it.id != pr.id }
-                    Store.saveUserPresets(ctx, userPresets)
-                    p.setFavorite(pr.id, false)
-                    if (AudioController.lastPresetId == pr.id) { AudioController.lastPresetId = ""; AudioController.lastPresetLabel = null }
-                    deletePreset = null
-                }) { Text(stringResource(R.string.delete)) }
-            },
-            dismissButton = { TextButton({ deletePreset = null }) { Text(stringResource(R.string.cancel)) } },
-        )
-    }
-    unfavPreset?.let { pr ->
-        AlertDialog(
-            onDismissRequest = { unfavPreset = null },
-            title = { Text(stringResource(R.string.fav_title)) },
-            text = { Text(stringResource(R.string.unfav_confirm_body) + "\n" + presetName(pr)) },
-            confirmButton = {
-                Button({ p.setFavorite(pr.id, false); unfavPreset = null }) { Text(stringResource(R.string.ok)) }
-            },
-            dismissButton = { TextButton({ unfavPreset = null }) { Text(stringResource(R.string.cancel)) } },
-        )
-    }
+
+
+
     removeLayer?.let { target ->
         AlertDialog(
             onDismissRequest = { removeLayer = null },
